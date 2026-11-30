@@ -3,8 +3,7 @@ import { Link } from "react-router";
 import { IoMdChatbubbles } from "react-icons/io";
 import Button from "../common/button/Button.tsx";
 import { IoMoon, IoSunny} from "react-icons/io5";
-import {useContext} from "react";
-import {ThemeContext} from "../../contexts/theme/ThemeContext.ts";
+import { useThemeStore } from "../../stores/themeStore.ts";
 
 const HeaderContainer = styled.header`
     width: 100%;
@@ -39,10 +38,7 @@ const NavGroup = styled.nav`
 `;
 
 function MainHeader() {
-    const context = useContext(ThemeContext);
-    if (!context) {
-        throw new Error("context loaded false")
-    }
+    const { theme, onChangeTheme } = useThemeStore();
     return (
         <HeaderContainer>
             <HeaderInner>
@@ -51,8 +47,8 @@ function MainHeader() {
                     토론대난투
                 </Logo>
                 <NavGroup>
-                    <Button color={context.theme === "light" ? "warning" : "info"} variant={"icon"} onClick={context.onChangeTheme}>
-                        { context.theme === "light"? <IoSunny size={20} /> : <IoMoon size={20} /> }
+                    <Button color={ theme === "light" ? "warning" : "info" } variant={"icon"} onClick={onChangeTheme}>
+                        { theme === "light"? <IoSunny size={20} /> : <IoMoon size={20} /> }
                     </Button>
                     <Button as={Link} to={"auth/signin"} color={"success"} variant={"text"}>
                         로그인

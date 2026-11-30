@@ -13,7 +13,6 @@ import { type LoginInputType, loginSchema } from "../../../schemas/auth/loginSch
 import { zodResolver } from "@hookform/resolvers/zod";
 import axiosInstance from "../../../api/axiosInstance.ts";
 import * as axios from "axios";
-import { AxiosError } from "axios";
 
 function SignInPage() {
     const navigate = useNavigate();
@@ -49,7 +48,7 @@ function SignInPage() {
             if (axios.isAxiosError(err)) {
                 errorMessage = err.response?.data?.message || errorMessage;
             } else if (err instanceof Error) {
-                errorMessager = err.message;
+                errorMessage = err.message;
             }
 
             setError("root", { message: errorMessage} )
