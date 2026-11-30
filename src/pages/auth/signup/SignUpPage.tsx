@@ -1,4 +1,3 @@
-import styled from "styled-components";
 import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import { useForm } from "react-hook-form";
 import { createUserSchema } from "../../../schemas/auth/signUpSchema.ts";
