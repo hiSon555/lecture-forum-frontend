@@ -1,11 +1,11 @@
 import styled from "styled-components";
 import { Link } from "react-router";
 import { IoMdChatbubbles } from "react-icons/io";
-import Button from "../common/button/Button.tsx";
+import Button from "../../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
-import { useThemeStore } from "../../stores/themeStore.ts";
-import { useAuthStore } from "../../stores/authStore.ts";
-import {RoleType} from "../../types/user.type.ts";
+import { useThemeStore } from "../../../stores/themeStore.ts";
+import { useAuthStore } from "../../../stores/authStore.ts";
+import {RoleType} from "../../../types/user.type.ts";
 import {FiSettings} from "react-icons/fi";
 
 const HeaderContainer = styled.header`
