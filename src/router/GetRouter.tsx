@@ -70,7 +70,6 @@ const router = createBrowserRouter([
             { path: "category", children: [
                     { index: true, element: <AdminCategoryListPage /> },
                     { path: "create", element: <AdminCategoryCreatePage />},
-                    { path: "create", element: <AdminCategoryCreatePage />},
                 ]}
         ]
     }

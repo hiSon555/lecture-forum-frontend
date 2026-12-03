@@ -16,6 +16,9 @@ import {
 } from "../../../schemas/admin/category/adminCreateCategorySchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axiosInstance from "../../../api/axiosInstance.ts";
+import SelectGroup from "../../../components/common/select/SelectGroup.tsx";
+import { CategoryState } from "../../../types/category.type.ts";
+import * as axios from "axios";
 
 function AdminCategoryCreatePage() {
     const navigate = useNavigate();
@@ -26,20 +29,30 @@ function AdminCategoryCreatePage() {
     const {
         register,
         handleSubmit,
+        setError,
         formState: { errors, isSubmitting },
     } = useForm<AdminCreateCategoryInputType>({
         resolver: zodResolver(adminCreateCategorySchema),
         mode: "onBlur",
     });
 
+    const options = [
+        { value: CategoryState.ACTIVE, text: "활성화" },
+        { value: CategoryState.INACTIVE, text: "비활성화" },
+    ];
+
     const onSubmit = async (input: AdminCreateCategoryInputType) => {
         try {
-            await axiosInstance.post("/admin/category", input)
-            navigate("/admin/category/")
+            await axiosInstance.post("/admin/category", input);
+            navigate("/admin/category/");
         } catch (err) {
-            console.log(err)
+            if (axios.isAxiosError(err) && err.response?.status === 409) {
+                setError("name", {message: "이미 존재하는 카테고리 이름입니다."});
+            } else {
+                alert("카테고리 생성 중 오류가 발생하였습니다.")
+            }
         }
-    }
+    };
 
     return (
         <AdminContainer>
@@ -56,6 +69,13 @@ function AdminCategoryCreatePage() {
                         registerObj={register("name")}
                         errorMessage={errors.name?.message}
                     />
+                    <SelectGroup
+                        id={"status"}
+                        label={"카테고리 상태"}
+                        registerObj={register("status")}
+                        errorMessage={errors.status?.message}
+                        options={options}
+                    />
                     <AdminButtonGroup $align={"right"}>
                         <Button
                             color={"secondary"}
@@ -64,7 +84,11 @@ function AdminCategoryCreatePage() {
                             to={"/admin/category"}>
                             취소
                         </Button>
-                        <Button color={"primary"} variant={"contained"} type={"submit"} disabled={isSubmitting}>
+                        <Button
+                            color={"primary"}
+                            variant={"contained"}
+                            type={"submit"}
+                            disabled={isSubmitting}>
                             등록
                         </Button>
                     </AdminButtonGroup>
