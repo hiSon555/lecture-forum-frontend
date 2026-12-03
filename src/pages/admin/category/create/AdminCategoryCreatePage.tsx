@@ -15,10 +15,10 @@ import {
     adminCreateCategorySchema,
 } from "../../../../schemas/admin/category/adminCreateCategorySchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axiosInstance from "../../../../api/axiosInstance.ts";
 import SelectGroup from "../../../../components/common/select/SelectGroup.tsx";
 import { CategoryState } from "../../../../types/category.type.ts";
 import * as axios from "axios";
+import adminCategoryApi from "../../../../api/admin/adminCategoryApi.ts";
 
 function AdminCategoryCreatePage() {
     const navigate = useNavigate();
@@ -43,7 +43,7 @@ function AdminCategoryCreatePage() {
 
     const onSubmit = async (input: AdminCreateCategoryInputType) => {
         try {
-            await axiosInstance.post("/admin/category", input);
+            await adminCategoryApi.createCategory(input);
             navigate("/admin/category/");
         } catch (err) {
             if (axios.isAxiosError(err) && err.response?.status === 409) {
