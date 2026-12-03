@@ -13,7 +13,6 @@ function App() {
           <RouterProvider router={GetRouter}/>
       </ThemeProvider>
   )
-
 }
 
 export default App;

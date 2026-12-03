@@ -4,20 +4,20 @@ import {
     AdminForm,
     AdminPageHeader,
     AdminTitle,
-} from "../../../styles/AdminStyles.ts";
-import Card from "../../../components/common/card/Card.tsx";
-import InputGroup from "../../../components/common/input/InputGroup.tsx";
-import Button from "../../../components/common/button/Button.tsx";
+} from "../../../../styles/AdminStyles.ts";
+import Card from "../../../../components/common/card/Card.tsx";
+import InputGroup from "../../../../components/common/input/InputGroup.tsx";
+import Button from "../../../../components/common/button/Button.tsx";
 import { Link, useNavigate } from "react-router";
 import { useForm } from "react-hook-form";
 import {
     type AdminCreateCategoryInputType,
     adminCreateCategorySchema,
-} from "../../../schemas/admin/category/adminCreateCategorySchema.ts";
+} from "../../../../schemas/admin/category/adminCreateCategorySchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import axiosInstance from "../../../api/axiosInstance.ts";
-import SelectGroup from "../../../components/common/select/SelectGroup.tsx";
-import { CategoryState } from "../../../types/category.type.ts";
+import axiosInstance from "../../../../api/axiosInstance.ts";
+import SelectGroup from "../../../../components/common/select/SelectGroup.tsx";
+import { CategoryState } from "../../../../types/category.type.ts";
 import * as axios from "axios";
 
 function AdminCategoryCreatePage() {
