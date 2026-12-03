@@ -3,6 +3,7 @@
 // 그렇게 타입 추론된 변수를 쓰려면 내로잉을 매번 해줘야 함
 // 그게 귀찮으니까 애초에 ""으로 논리합 처리해서 값이 없으면 ""이 변수에 들어가도록 함
 import * as axios from "axios";
+import { useAuthStore } from "../stores/authStore.ts";
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "";        // string화 함 => string | undefined로 넓히면 귀찮아지니까 타입 고정
 
@@ -13,3 +14,33 @@ const api = axios.create({
 })
 
 export default api;
+
+
+// 인터셉터 : 요청을 보내기 전 또는 응답이 처리되기 전에 axios가 내용을 가로채서 내용을 변경할 수 있도록 도와주는 장치
+
+// 리퀘스트에 해당하는 인터셉터는 api.interceptors.request에 등록할 수 있고,
+// api.interceptors.request.use() 메서드에 해당 내용을 매개변수에 함수로서 작성
+// 그렇게 집어넣는 함수의 매개변수 첫 자리에는 Request를 보낼 떄의 설정 정보가 들어옴
+api.interceptors.request.use(config => {
+    // 우리가 프론트엔드 프로그램에서 신분증과 사용자 정보를 갖고 있는 AuthStore에ㅐ서 토큰 정보를 꺼내다가
+    // 매 요청 때 나가는 req 택배 박스에 담아줘야 함
+    const { token } = useAuthStore.getState();  // 화면이 아닌 기능의 함수는 겟스테이트로
+
+    // 사용자가 로그인 하고 있을 때에도 발동, 로그인이 안 되어져 있을 때에도 발동됨
+    // 즉, token이 있을 수도 없을 수도 있음
+    // 고려해보니 목적이 바뀜. token이 있을 때에만 req 택배 박스에 담아줘야 됨
+    if (token) {
+        // token이 있을 때에만 요청(request) 헤더에 토큰 정보를 기재해서 보냄
+        // config.headers <- axios를 사용할 때 HTTP 메세지 헤더는 이렇게 접근 가능
+
+        // HTTP 규약으로, 이러한 신분증(token) 정보는 꼭 'Authorization' 이라는 key에 값으로 입력해줘야 되며,
+        // 심지어 값에 token(신분증 값)만 넣는 게 아니라 꼭 Bearer 라는 글자를 앞에 붙여서 넣어줘야 됨
+        config.headers.Authorization = `Bearer ${token}`;
+
+        // 토큰 앞에 붙이는 prefix(접두사)를 붙이는 이유
+        // Bearer : 뒤에 나오는 token은 JWT Token 처럼 string으로 암호화된 값
+        // Basic : Base64로 인코딩된 값
+        // Digest : MD5 형식으로 암호화된 값
+    }
+    return config;
+})
