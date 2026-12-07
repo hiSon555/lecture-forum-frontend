@@ -1,0 +1,120 @@
+import { useEffect, useState } from "react";
+import { RoleType, type User } from "../../../types/user.type.ts";
+import adminUserApi from "../../../api/admin/adminUserApi.ts";
+import {
+    AdminContainer,
+    AdminLoadingText,
+    AdminPageHeader,
+    AdminTable,
+    AdminTh,
+    AdminTitle,
+} from "../../../styles/AdminStyles.ts";
+import Button from "../../../components/common/button/Button.tsx";
+import { Link, useSearchParams } from "react-router";
+import Card from "../../../components/common/card/Card.tsx";
+import Badge from "../../../components/common/badge/Badge.tsx";
+import Pagination from "../../../components/common/pagination/Pagination.tsx";
+
+function AdminUserListPage() {
+    const [list, setList] = useState<User[]>([]);
+    const [total, setTotal] = useState<number>(0);
+    const [loading, setLoading] = useState(true);
+
+    // 같은 컴포넌트 내에서 state값을 바꿔서 처리하는 건 크롬의 입장에서 '같은 페이지 내부'의 일이라고 판단
+    // 히스토리 관리에 포함시키지 않음 (뒤로가기 시, 히스토리에 포함되지 않음)
+    // 히스토리에 포함시키기 위해서는 주소가 달라져야 되는데,
+    // 같은 컴포넌트인데? 라우터에 매칭되어서 나오는 조건인 경로는 건들 수 없음 => 쿼리스트링을 써서 덧붙임
+
+    const [searchParams, setSearchParams] = useSearchParams(); // 이 searchParams는 state임
+
+    // FE에서의 page는
+    // /admin/user 라는 주소로 최초 인입할 수 있으니까 그 때엔 쿼리스트링에 page가 없으니 1을 기본값으로 써줘야 함
+
+    // BE에서의 page는
+    // /admin/user 라는 주소로 "우리가 만드는 FE"가 아닌 다른 것들로 요청이 올 수 있으니
+    // 1을 기본값으로 컨트롤하는 것에 가까움
+    const page = Number(searchParams.get("page")) || 1;
+
+    // page는 변경이 가능한 값으로 하기 위해 쿼리스트링에 포함시켰는데,
+    // size는 안 바꿀 예정 => 상수(고정값)라는 것을 표현하기 위해 "대문자"로 적은 것
+    const SIZE = 20;
+    const totalPages = Math.ceil(total / SIZE);
+
+    useEffect(() => {
+        const loadList = async () => {
+            try {
+                const result = await adminUserApi.fetchUserList(page, SIZE);
+                setList(result.list);
+                setTotal(result.total);
+            } catch (err) {
+                console.log(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        loadList().then();
+    }, [page]);
+
+    return (
+        <AdminContainer>
+            <AdminPageHeader>
+                <AdminTitle>사용자 관리</AdminTitle>
+                <Button color={"primary"} variant={"contained"} as={Link} to={"admin/user/create"}>
+                    + 사용자 추가
+                </Button>
+            </AdminPageHeader>
+
+            <Card>
+                {loading ? (
+                    <AdminLoadingText>불러오는 중...</AdminLoadingText>
+                ) : (
+                    <AdminTable>
+                        <thead>
+                            <AdminTh $width={"5%"}>ID</AdminTh>
+                            <AdminTh $width={"15%"}>아이디</AdminTh>
+                            <AdminTh $width={"15%"}>닉네임</AdminTh>
+                            <AdminTh $width={"20%"}>이메일</AdminTh>
+                            <AdminTh $width={"10%"}>권한</AdminTh>
+                            <AdminTh $width={"10%"}>상태</AdminTh>
+                            <AdminTh $width={"15%"}>가입일</AdminTh>
+                            <AdminTh $width={"10%"}>관리</AdminTh>
+                        </thead>
+                        <tbody>
+                            {list.length === 0 && (
+                                <tr>
+                                    <AdminTh colSpan={8}>등록된 유저가 없습니다.</AdminTh>
+                                </tr>
+                            )}
+                            {list.map(item => (
+                                <tr key={item.id}>
+                                    <AdminTh>{item.id}</AdminTh>
+                                    <AdminTh>{item.username}</AdminTh>
+                                    <AdminTh>{item.nickName}</AdminTh>
+                                    <AdminTh>{item.email}</AdminTh>
+                                    <AdminTh>
+                                        <Badge
+                                            color={
+                                                item.role === RoleType.ADMIN ? "error" : "primary"
+                                            }>
+                                            {item.role === RoleType.ADMIN ? "관리자" : "일반"}
+                                        </Badge>{" "}
+                                    </AdminTh>
+                                    <AdminTh>
+                                        <Badge color={item.deletedAt ? "default" : "success"}>
+                                            {item.deletedAt ? "탈퇴" : "정상"}
+                                        </Badge>
+                                    </AdminTh>
+                                    <AdminTh>{new Date(item.createdAt).toLocaleString()}</AdminTh>
+                                    <AdminTh>기능 </AdminTh>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </AdminTable>
+                )}
+            </Card>
+            <Pagination currentPage={page} totalPage={totalPages} onPageChange={() => {}}/>
+        </AdminContainer>
+    );
+}
+
+export default AdminUserListPage;

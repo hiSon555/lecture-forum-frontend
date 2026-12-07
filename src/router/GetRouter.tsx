@@ -4,11 +4,12 @@ import HomePage from "../pages/HomePage.tsx";
 import SignUpPage from "../pages/auth/signup/SignUpPage.tsx";
 import SignInPage from "../pages/auth/signin/SignInPage.tsx";
 import AdminLayout from "../layouts/AdminLayout.tsx";
-import {useAuthStore} from "../stores/authStore.ts";
-import {RoleType} from "../types/user.type.ts";
+import { useAuthStore } from "../stores/authStore.ts";
+import { RoleType } from "../types/user.type.ts";
 import AdminCategoryListPage from "../pages/admin/category/AdminCategoryListPage.tsx";
 import AdminCategoryCreatePage from "../pages/admin/category/create/AdminCategoryCreatePage.tsx";
 import AdminCategoryEditPage from "../pages/admin/category/edit/AdminCategoryEditPage.tsx";
+import AdminUserListPage from "../pages/admin/user/AdminUserListPage.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서 "로더(loader)" 라는 기능을 제공함
@@ -30,11 +31,11 @@ const adminLoader = () => {
         return redirect("/auth/signin");
     }
 
-    if(user?.role !== RoleType.ADMIN) {
+    if (user?.role !== RoleType.ADMIN) {
         alert("관리자만 접근할 수 있는 페이지입니다.");
         return redirect("/");
     }
-}
+};
 
 const guestLoader = () => {
     const { isLoggedIn } = useAuthStore.getState();
@@ -45,7 +46,7 @@ const guestLoader = () => {
 
     // 로그인이 안 되어져 있다면 통과해야 함
     return null;
-}
+};
 
 const router = createBrowserRouter([
     {
@@ -68,13 +69,20 @@ const router = createBrowserRouter([
         loader: adminLoader,
         element: <AdminLayout />,
         children: [
-            { path: "category", children: [
+            {
+                path: "category",
+                children: [
                     { index: true, element: <AdminCategoryListPage /> },
-                    { path: "create", element: <AdminCategoryCreatePage />},
-                    { path: "edit/:id", element: <AdminCategoryEditPage />}
-                ]}
-        ]
-    }
+                    { path: "create", element: <AdminCategoryCreatePage /> },
+                    { path: "edit/:id", element: <AdminCategoryEditPage /> },
+                ],
+            },
+        ],
+    },
+    {
+        path: "user",
+        children: [{ index: true, element: <AdminUserListPage /> }],
+    },
 ]);
 
 export default router;

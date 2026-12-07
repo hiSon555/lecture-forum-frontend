@@ -8,6 +8,7 @@ export type User = {
     role: RoleType;
     updatedAt: Date;
     username: string;
+    deletedAt: Date | null;
 }
 
 // Enum 타입
