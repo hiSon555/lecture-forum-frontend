@@ -20,7 +20,7 @@ import { genderOptions, roleOptions } from "../../../../types/user.type.ts";
 import { AuthRootErrorMessage } from "../../../../styles/AuthStyles.tsx";
 import Button from "../../../../components/common/button/Button.tsx";
 import adminUserApi from "../../../../api/admin/adminUserApi.ts";
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 
 function AdminUserUpdatePage() {
     const navigate = useNavigate();
@@ -31,7 +31,7 @@ function AdminUserUpdatePage() {
     const {
         register,
         handleSubmit,
-        setErrors,
+        setError,
         setValues,
         formState: { errors, isSubmitting },
     } = useForm<AdminUpdateUserInputType>({
@@ -87,7 +87,7 @@ function AdminUserUpdatePage() {
             });
         } catch (err ){
             console.log(err);
-            setErrors("root", { message: "사용자 정보 수정이 실패되었습니다."})
+            setError("root", { message: "사용자 정보 수정이 실패되었습니다."})
         }
     }
 
@@ -150,7 +150,7 @@ function AdminUserUpdatePage() {
                             <AuthRootErrorMessage>{errors.root.message}</AuthRootErrorMessage>
                         )}
                         <AdminButtonGroup $align={"right"}>
-                            <Button color={"primary"} variant={"contained"}>
+                            <Button color={"primary"} variant={"contained"} as={Link} to={"/admin/user"}>
                                 취소
                             </Button>
                             <Button

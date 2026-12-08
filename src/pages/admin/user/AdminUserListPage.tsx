@@ -15,7 +15,7 @@ import { Link, useSearchParams } from "react-router";
 import Card from "../../../components/common/card/Card.tsx";
 import Badge from "../../../components/common/badge/Badge.tsx";
 import Pagination from "../../../components/common/pagination/Pagination.tsx";
-import { FiEdit } from "react-icons/fi";
+import { FiEdit, FiTrash } from "react-icons/fi";
 
 function AdminUserListPage() {
     const [list, setList] = useState<User[]>([]);
@@ -63,6 +63,21 @@ function AdminUserListPage() {
     const handlePageChange = (page: number) => {
         searchParams.set("page", page.toString()); // React가 관리중인 searchParams라는 state의 값을 업데이트
         setSearchParams(searchParams); // 실제 주소를 그 state의 값으로 업데이트
+    };
+
+    const handleDelete = async (id: number) => {
+        if (!confirm("정말 이 유저를 삭제(탈퇴) 처리 하시겠습니까?")) {
+            return;
+        }
+        try {
+            // 이 사람을 탈퇴시켜달라고 BE에게 요청
+            await adminUserApi.deleteUser(Number(id));
+            alert("사용자 정보가 성공적으로 삭제되었습니다.");
+
+            // 화면 갱신을 해줘야 되는데?
+        } catch (err) {
+            console.log(err);
+        }
     };
 
     return (
@@ -114,12 +129,28 @@ function AdminUserListPage() {
                                             {item.deletedAt ? "탈퇴" : "정상"}
                                         </Badge>
                                     </AdminTh>
-                                    <AdminTh>{new Date(item.createdAt).toLocaleDateString()}</AdminTh>
+                                    <AdminTh>
+                                        {new Date(item.createdAt).toLocaleDateString()}
+                                    </AdminTh>
                                     <AdminTh>
                                         <AdminButtonGroup>
-                                            <Button color={"primary"} variant={"icon"} as={Link} to={`/admin/user/${item.id}`}>
+                                            <Button
+                                                color={"primary"}
+                                                variant={"icon"}
+                                                as={Link}
+                                                to={`/admin/user/${item.id}`}>
                                                 <FiEdit size={18} />
                                             </Button>
+                                            {!item.deletedAt && (
+                                                <Button
+                                                    color={"error"}
+                                                    variant={"icon"}
+                                                    onClick={() => {
+                                                        handleDelete(item.id);
+                                                    }}>
+                                                    <FiTrash size={18} />
+                                                </Button>
+                                            )}
                                         </AdminButtonGroup>
                                     </AdminTh>
                                 </tr>
