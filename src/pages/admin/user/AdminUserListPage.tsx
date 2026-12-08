@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { RoleType, type User } from "../../../types/user.type.ts";
 import adminUserApi from "../../../api/admin/adminUserApi.ts";
 import {
+    AdminButtonGroup,
     AdminContainer,
     AdminLoadingText,
     AdminPageHeader,
@@ -14,6 +15,7 @@ import { Link, useSearchParams } from "react-router";
 import Card from "../../../components/common/card/Card.tsx";
 import Badge from "../../../components/common/badge/Badge.tsx";
 import Pagination from "../../../components/common/pagination/Pagination.tsx";
+import { FiEdit } from "react-icons/fi";
 
 function AdminUserListPage() {
     const [list, setList] = useState<User[]>([]);
@@ -113,7 +115,13 @@ function AdminUserListPage() {
                                         </Badge>
                                     </AdminTh>
                                     <AdminTh>{new Date(item.createdAt).toLocaleDateString()}</AdminTh>
-                                    <AdminTh>기능 </AdminTh>
+                                    <AdminTh>
+                                        <AdminButtonGroup>
+                                            <Button color={"primary"} variant={"icon"} as={Link} to={`/admin/user/${item.id}`}>
+                                                <FiEdit size={18} />
+                                            </Button>
+                                        </AdminButtonGroup>
+                                    </AdminTh>
                                 </tr>
                             ))}
                         </tbody>
