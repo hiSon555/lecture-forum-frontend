@@ -75,9 +75,16 @@ function AdminUserUpdatePage() {
                 ...etc,
                 password: password !== "" ? password : undefined,
             }
-            await adminUserApi.updateUser(Number(id), sendData);
+            const user = await adminUserApi.updateUser(Number(id), sendData);
             alert("사용자 정보 수정이 완료되었습니다.");
-            navigate("/admin/user")
+            // setValue("password", "");   // 업데이트가 끝났으니, 지금 입력된 것들이 최신이라고 치고 진행
+            setValues({
+                nickName: user.nickName,
+                email: user.email,
+                phoneNumber: user.phoneNumber,
+                gender: user.gender,
+                role: user.role,
+            });
         } catch (err ){
             console.log(err);
             setErrors("root", { message: "사용자 정보 수정이 실패되었습니다."})
