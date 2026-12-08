@@ -42,22 +42,23 @@ function AdminUserListPage() {
     const SIZE = 20;
     const totalPages = Math.ceil(total / SIZE);
 
+    const loadList = async () => {
+        try {
+            const result = await adminUserApi.fetchUserList(page, SIZE);
+            setList(result.list);
+            setTotal(result.total);
+        } catch (err) {
+            console.log(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
     useEffect(() => {
-        const loadList = async () => {
-            try {
-                const result = await adminUserApi.fetchUserList(page, SIZE);
-                setList(result.list);
-                setTotal(result.total);
-            } catch (err) {
-                console.log(err);
-            } finally {
-                setLoading(false);
-            }
-        };
         // 사용자의 스크롤을 이동시키는 명령
         window.scrollTo(0, 0);
         loadList().then();
-    }, [page]);
+    }, [page, loadList]);
 
     // 페이지 번호(매개변수)를 통해 page라는 쿼리스트링 값을 변화시키는 핸들러
     const handlePageChange = (page: number) => {
@@ -74,9 +75,12 @@ function AdminUserListPage() {
             await adminUserApi.deleteUser(Number(id));
             alert("사용자 정보가 성공적으로 삭제되었습니다.");
 
-            // 화면 갱신을 해줘야 되는데?
+            // 화면 갱신을 해주기 위한 방법이 AdminCategoryListPage에 있는 것처럼 두 가지 방법이 있음
+            // 이번엔 갱신을 위해 BE에게 다시 목록을 요청하고 그려줄 것
+            loadList().then()
         } catch (err) {
             console.log(err);
+            alert("사용자 탈퇴가 정상적으로 이루어지지 않았습니다.");
         }
     };
 
