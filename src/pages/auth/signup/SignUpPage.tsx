@@ -1,9 +1,9 @@
 import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import { useForm } from "react-hook-form";
-import { createUserSchema } from "../../../schemas/auth/signUpSchema.ts";
+import { type CreateUserInputType, createUserSchema } from "../../../schemas/auth/signUpSchema.ts";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { GenderType } from "../../../types/user.type.ts";
-import SelectGroup, { type OptionType } from "../../../components/common/select/SelectGroup.tsx";
+import { genderOptions } from "../../../types/user.type.ts";
+import SelectGroup from "../../../components/common/select/SelectGroup.tsx";
 import Button from "../../../components/common/button/Button.tsx";
 import {useNavigate} from "react-router";
 import axiosInstance from "../../../api/axiosInstance.ts";
@@ -16,17 +16,6 @@ import {
     AuthTitle,
 } from "../../../styles/AuthStyles.tsx";
 
-
-
-type SignUpInput = {
-    username: string;
-    password: string;
-    nickName: string;
-    confirmPassword: string;
-    email: string;
-    phoneNumber: string;
-    gender: GenderType;
-};
 
 function SignUpPage() {
     const navigate = useNavigate();
@@ -41,17 +30,12 @@ function SignUpPage() {
         handleSubmit,
         setError,
         formState: { errors, isSubmitting },
-    } = useForm<SignUpInput>({
+    } = useForm<CreateUserInputType>({
         resolver: zodResolver(createUserSchema), // react-hook-form과 zod 연결
         mode: "onBlur", // 언제 검증할 것인가를 정하는 옵션 (온블러는 벗어날 때 적용)
     });
 
-    const options: OptionType[] = [
-        { text: "남자", value: GenderType.MALE },
-        { text: "여자", value: GenderType.FEMALE },
-    ];
-
-    const onSubmit = async (input: SignUpInput) => {
+    const onSubmit = async (input: CreateUserInputType) => {
         // 입력된 정보(input)을 가지고 백엔드에게 요청
         // 앞으로 fetch를 사용하지 않을 것 => axios 패키지를 이용할 것
         try {
@@ -170,7 +154,7 @@ function SignUpPage() {
                     id={"gender"}
                     errorMessage={errors.gender?.message}
                     registerObj={register("gender")}
-                    options={options}
+                    options={genderOptions}
                 />
 
                 {errors.root && <AuthRootErrorMessage>{errors.root.message}</AuthRootErrorMessage>}

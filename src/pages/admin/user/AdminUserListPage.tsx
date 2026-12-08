@@ -52,14 +52,22 @@ function AdminUserListPage() {
                 setLoading(false);
             }
         };
+        // 사용자의 스크롤을 이동시키는 명령
+        window.scrollTo(0, 0);
         loadList().then();
     }, [page]);
+
+    // 페이지 번호(매개변수)를 통해 page라는 쿼리스트링 값을 변화시키는 핸들러
+    const handlePageChange = (page: number) => {
+        searchParams.set("page", page.toString()); // React가 관리중인 searchParams라는 state의 값을 업데이트
+        setSearchParams(searchParams); // 실제 주소를 그 state의 값으로 업데이트
+    };
 
     return (
         <AdminContainer>
             <AdminPageHeader>
                 <AdminTitle>사용자 관리</AdminTitle>
-                <Button color={"primary"} variant={"contained"} as={Link} to={"admin/user/create"}>
+                <Button color={"primary"} variant={"contained"} as={Link} to={"/admin/user/create"}>
                     + 사용자 추가
                 </Button>
             </AdminPageHeader>
@@ -104,7 +112,7 @@ function AdminUserListPage() {
                                             {item.deletedAt ? "탈퇴" : "정상"}
                                         </Badge>
                                     </AdminTh>
-                                    <AdminTh>{new Date(item.createdAt).toLocaleString()}</AdminTh>
+                                    <AdminTh>{new Date(item.createdAt).toLocaleDateString()}</AdminTh>
                                     <AdminTh>기능 </AdminTh>
                                 </tr>
                             ))}
@@ -112,7 +120,12 @@ function AdminUserListPage() {
                     </AdminTable>
                 )}
             </Card>
-            <Pagination currentPage={page} totalPage={totalPages} onPageChange={() => {}}/>
+            <Pagination
+                currentPage={page}
+                totalPage={totalPages}
+                maxVisiblePages={5}
+                onPageChange={handlePageChange}
+            />
         </AdminContainer>
     );
 }

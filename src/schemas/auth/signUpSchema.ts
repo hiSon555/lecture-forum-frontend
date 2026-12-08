@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { GenderType } from "../../types/user.type.ts";
 
-const phoneRegex = /^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/;
+export const phoneRegex = /^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/;
 
 // zod 패키지를 통해 검증할 Input값에 대한 객체 모양 생성
 export const createUserSchema = z
