@@ -24,6 +24,7 @@ import Button from "../../../components/common/button/Button.tsx";
 import postApi from "../../../api/user/postApi.ts";
 
 function PostCreatePage() {
+    console.log("PostCreatePage 렌더링");
     // 이 게시판을 통해 사용자가 글을 남기면 자동으로 '경제(id:1)'라는 카테고리에 등록된 게시글이 되어야 함
     const { categoryId } = useParams<{ categoryId: string }>();
     // 주소에 존재하는 categoryId의 값을 꺼내오는 타이밍이 존재
@@ -52,12 +53,11 @@ function PostCreatePage() {
             // 1. 사용자를 게시글 목록으로 이동
             // 2. 이렇게 등록된 글의 상세 페이지로 이동시키거나
             navigate(`/category/${categoryId}`);
-
         } catch (err) {
             console.log(err);
-            alert("게시글 등록에 실패하였습니다.")
+            alert("게시글 등록에 실패하였습니다.");
         }
-    }
+    };
 
     return (
         <PostContainer>
@@ -66,7 +66,8 @@ function PostCreatePage() {
                     대난투 등록 <small>새로운 토론 주제 던지기</small>
                 </PostTitle>
             </PostPageHeader>
-            <FormWrapper onSubmit={handleSubmit(onSubmit)}>
+            <FormWrapper
+                onSubmit={handleSubmit(onSubmit, errors => console.log("검증 실패:", errors))}>
                 <InputGroup
                     label={"토론 제목"}
                     id={"title"}
@@ -108,7 +109,12 @@ function PostCreatePage() {
                 </VoteFieldsFlex>
 
                 <AdminButtonGroup>
-                    <Button color={"primary"} variant={"text"} onClick={() => {navigate(-1)}}>
+                    <Button
+                        color={"primary"}
+                        variant={"text"}
+                        onClick={() => {
+                            navigate(-1);
+                        }}>
                         취소
                     </Button>
                     <Button

@@ -1,12 +1,23 @@
 import axiosInstance from "../axiosInstance.ts";
 import type { CreatePostInputType } from "../../schemas/post/createPostSchema.ts";
 import type { Post } from "../../types/post.type.ts";
+import type { PaginationResponseType } from "../../types/common.type.ts";
 
 const createPost = async (input: CreatePostInputType): Promise<Post> => {
     const response = await axiosInstance.post("/post", input);
     return response.data.data;
 };
 
+const fetchPostList = async (
+    categoryId: number | undefined,
+    page: number,
+    size: number,
+): Promise<PaginationResponseType<Post>> => {
+    const response = await axiosInstance.get("/post", { params: { categoryId, page, size } });
+    return response.data.data;
+};
+
 export default {
+    fetchPostList,
     createPost,
 };

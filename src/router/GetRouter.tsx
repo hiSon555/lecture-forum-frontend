@@ -39,6 +39,7 @@ const adminLoader = () => {
         alert("관리자만 접근할 수 있는 페이지입니다.");
         return redirect("/");
     }
+    return null;
 };
 
 const guestLoader = () => {
@@ -55,10 +56,9 @@ const guestLoader = () => {
 const userLoader = () => {
     const { isLoggedIn } = useAuthStore.getState();
 
-    if (isLoggedIn) {
+    if (!isLoggedIn) {
         return redirect("/");
     }
-
     // 로그인이 안 되어져 있다면 통과해야 함
     return null;
 };
