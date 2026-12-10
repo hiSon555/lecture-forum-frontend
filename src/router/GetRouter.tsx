@@ -12,6 +12,8 @@ import AdminCategoryEditPage from "../pages/admin/category/edit/AdminCategoryEdi
 import AdminUserListPage from "../pages/admin/user/AdminUserListPage.tsx";
 import AdminUserCreatePage from "../pages/admin/user/create/AdminUserCreatePage.tsx";
 import AdminUserUpdatePage from "../pages/admin/user/update/AdminUserUpdatePage.tsx";
+import PostListPage from "../pages/post/PostListPage.tsx";
+import PostCreatePage from "../pages/post/create/PostCreatePage.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서 "로더(loader)" 라는 기능을 제공함
@@ -50,6 +52,17 @@ const guestLoader = () => {
     return null;
 };
 
+const userLoader = () => {
+    const { isLoggedIn } = useAuthStore.getState();
+
+    if (isLoggedIn) {
+        return redirect("/");
+    }
+
+    // 로그인이 안 되어져 있다면 통과해야 함
+    return null;
+};
+
 const router = createBrowserRouter([
     {
         path: "/",
@@ -62,6 +75,17 @@ const router = createBrowserRouter([
                 children: [
                     { path: "signin", element: <SignInPage /> },
                     { path: "signup", element: <SignUpPage /> },
+                ],
+            },
+            {
+                path: "category/:id",
+                element: <PostListPage />,
+            },
+            {
+                path: "post",
+                loader: userLoader,
+                children: [
+                    { path: "create/:categoryId", element: <PostCreatePage /> }
                 ],
             },
         ],
@@ -83,9 +107,8 @@ const router = createBrowserRouter([
                 path: "user",
                 children: [
                     { index: true, element: <AdminUserListPage /> },
-                    { path: "create", element: <AdminUserCreatePage />},
-                    { path: ":id", element: <AdminUserUpdatePage />},
-
+                    { path: "create", element: <AdminUserCreatePage /> },
+                    { path: ":id", element: <AdminUserUpdatePage /> },
                 ],
             },
         ],
