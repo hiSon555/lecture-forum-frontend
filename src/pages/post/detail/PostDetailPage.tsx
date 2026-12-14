@@ -21,7 +21,7 @@ function PostDetailPage() {
     const navigate = useNavigate();
 
     const [post, setPost] = useState<Post | null>(null);
-    
+
     useEffect(() => {
         const loadPost = async () => {
             const parseId = Number(id);
@@ -38,6 +38,18 @@ function PostDetailPage() {
 
         loadPost().then();
     }, [id]);
+
+    const onDelete = async () => {
+        if (!confirm("이 게시글을 정말로 지우시겠습니까?")) return;
+
+        try {
+            await postApi.deletePost(Number(id));
+            navigate(`/category/${post?.categoryId}`);
+        } catch (err) {
+            console.log(err);
+            alert("게시글 삭제가 실패되었습니다.");
+        }
+    };
 
     if (!post) return null;
 
@@ -67,12 +79,29 @@ function PostDetailPage() {
                     </PostInfo>
                 </DetailHeader>
                 <DetailContent>{post.content}</DetailContent>
+
+
+
+
+
                 <AdminButtonGroup $align={"right"}>
-                    <Button color={"secondary"} variant={"contained"} onClick={() => navigate(-1)}>목록으로</Button>
+                    <Button
+                        color={"secondary"}
+                        variant={"contained"}
+                        onClick={() => navigate(`/category/${post.categoryId}`)}>
+                        목록으로
+                    </Button>
                     {user?.id === post.userId && (
                         <>
-                            <Button color={"warning"} variant={"contained"} onClick={() => navigate(`/post/update/${post.id}`)}>수정</Button>
-                            <Button color={"error"} variant={"contained"}>삭제</Button>
+                            <Button
+                                color={"warning"}
+                                variant={"contained"}
+                                onClick={() => navigate(`/post/update/${post.id}`)}>
+                                수정
+                            </Button>
+                            <Button color={"error"} variant={"contained"} onClick={onDelete}>
+                                삭제
+                            </Button>
                         </>
                     )}
                 </AdminButtonGroup>

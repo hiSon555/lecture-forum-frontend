@@ -24,7 +24,12 @@ const fetchPostById = async (id: number | undefined): Promise<Post> => {
 }
 
 const updatePost = async (id: number, input: UpdatePostInputType): Promise<Post> => {
-    const response = await axiosInstance.put(`/post/${id}`, input);
+    const response = await axiosInstance.patch(`/post/${id}`, input);
+    return response.data.data;
+}
+
+const deletePost = async (id: number): Promise<Post> => {
+    const response = await axiosInstance.delete(`/post/${id}`);
     return response.data.data;
 }
 
@@ -33,4 +38,5 @@ export default {
     createPost,
     fetchPostById,
     updatePost,
+    deletePost,
 };
