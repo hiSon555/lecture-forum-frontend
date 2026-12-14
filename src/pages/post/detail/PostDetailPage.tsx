@@ -71,7 +71,7 @@ function PostDetailPage() {
                     <Button color={"secondary"} variant={"contained"} onClick={() => navigate(-1)}>목록으로</Button>
                     {user?.id === post.userId && (
                         <>
-                            <Button color={"warning"} variant={"contained"}>수정</Button>
+                            <Button color={"warning"} variant={"contained"} onClick={() => navigate(`/post/update/${post.id}`)}>수정</Button>
                             <Button color={"error"} variant={"contained"}>삭제</Button>
                         </>
                     )}
