@@ -25,6 +25,46 @@ export const PostTitle = styled.h2`
     }
 `;
 
+export const PostInfo = styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: ${props => props.theme.color.text.disabled};
+    
+    .left-info {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+    
+    .right-info {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+    }
+`;
+
+export const DetailContent = styled.div`
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100px;
+    white-space: pre-wrap;  // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리
+`
+
+export const DetailWrapper = styled.div`
+    background-color: ${props => props.theme.color.background.paper};
+    border-radius: 8px;
+    border: 1px solid ${props => props.theme.color.divider};
+    padding: 32px;
+`;
+
+export const DetailHeader = styled.div`
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid ${props => props.theme.color.divider};
+`
+
 export const FormWrapper = styled.form`
     display: flex;
     flex-direction: column;
@@ -101,7 +141,7 @@ export const BoardTh = styled.th<{ $width?: string }>`
     padding: 16px;
     font-size: 14px;
     font-weight: 600;
-    color: ${props => props.theme.color.text.disabled};
+    color: ${props => props.theme.color.text.default};
     text-align: center;
 `;
 

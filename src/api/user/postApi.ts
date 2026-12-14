@@ -17,7 +17,13 @@ const fetchPostList = async (
     return response.data.data;
 };
 
+const fetchPostById = async (id: number | undefined): Promise<Post> => {
+    const response = await axiosInstance.get(`/post/${id}`);
+    return response.data.data;
+}
+
 export default {
     fetchPostList,
     createPost,
+    fetchPostById,
 };

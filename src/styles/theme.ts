@@ -10,7 +10,7 @@ export const lightTheme: DefaultTheme = {
             default: "#1f2937",
             disabled: "#9ca3af",
         },
-        divider: "#e5e7e8",
+        divider: "#e5e7eb",
         primary: "#2563eb",
         secondary: "#4b5563",
         success: "#10b981",
