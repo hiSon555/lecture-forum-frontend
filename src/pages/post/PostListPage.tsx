@@ -2,6 +2,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import Button from "../../components/common/button/Button.tsx";
 import {
     BoardTable,
+    BoardTd,
     BoardTh,
     BoardWrapper,
     PostContainer,
@@ -73,23 +74,23 @@ function PostListPage() {
                     </thead>
                     <tbody>
                     {list.length === 0 && <tr>
-                        <BoardTh colSpan={5}>아직 작성된 게시글이 없습니다.</BoardTh>
+                        <BoardTd colSpan={5}>아직 작성된 게시글이 없습니다.</BoardTd>
                     </tr>}
                         {list.map(item => (
                             <tr key={item.id}>
-                                <BoardTh>{item.id}</BoardTh>
-                                <BoardTh className={"title-cell"}>
+                                <BoardTd>{item.id}</BoardTd>
+                                <BoardTd className={"title-cell"}>
                                     <Link to={`/post/${item.id}`}>{item.title}</Link>
-                                </BoardTh>
-                                <BoardTh>{item.user && item.user.nickName}</BoardTh>
-                                <BoardTh>
+                                </BoardTd>
+                                <BoardTd>{item.user && item.user.nickName}</BoardTd>
+                                <BoardTd>
                                     {/*
                                         Date 클래스의 메서드 중 toLocaleString()
                                         .toLocaleString(해당지역, 옵션객체)
                                     */}
                                     {new Date(item.createdAt).toLocaleString("ko-KR", {year: "numeric", month: "2-digit", day: "2-digit", hour: "numeric", minute: "numeric"})}
-                                </BoardTh>
-                                <BoardTh>{item.views}</BoardTh>
+                                </BoardTd>
+                                <BoardTd>{item.views}</BoardTd>
                             </tr>
                         ))}
                     </tbody>

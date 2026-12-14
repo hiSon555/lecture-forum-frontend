@@ -13,6 +13,7 @@ import {
 import { AdminButtonGroup } from "../../../styles/AdminStyles.ts";
 import Button from "../../../components/common/button/Button.tsx";
 import { useAuthStore } from "../../../stores/authStore.ts";
+import PostVote from "../../../components/post/PostVote.tsx";
 
 function PostDetailPage() {
     // 글 상세 화면
@@ -80,9 +81,7 @@ function PostDetailPage() {
                 </DetailHeader>
                 <DetailContent>{post.content}</DetailContent>
 
-
-
-
+                {post.option1Text && <PostVote post={post} />}
 
                 <AdminButtonGroup $align={"right"}>
                     <Button

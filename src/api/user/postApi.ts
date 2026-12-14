@@ -33,10 +33,16 @@ const deletePost = async (id: number): Promise<Post> => {
     return response.data.data;
 }
 
+const votePost = async (id: number, option: 1 | 2) => {
+    // 백엔드에게 전달만 하여 실행시키고, 돌려받는 값은 버릴 것임 필요가 없어서
+    await axiosInstance.post(`/post/${id}/vote`, { option });
+}
+
 export default {
     fetchPostList,
     createPost,
     fetchPostById,
     updatePost,
     deletePost,
+    votePost,
 };
