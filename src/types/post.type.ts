@@ -19,3 +19,10 @@ export type Post = {
         name: string;
     }
 };
+
+export type Vote = {
+    option1Count: number;
+    option2Count: number;
+    totalCount: number;
+    hasVoted: boolean;
+}

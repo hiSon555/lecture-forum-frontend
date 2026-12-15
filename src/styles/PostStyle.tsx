@@ -31,13 +31,13 @@ export const PostInfo = styled.div`
     align-items: center;
     font-size: 14px;
     color: ${props => props.theme.color.text.disabled};
-    
+
     .left-info {
         display: flex;
         gap: 16px;
         align-items: center;
     }
-    
+
     .right-info {
         display: flex;
         gap: 16px;
@@ -49,8 +49,8 @@ export const DetailContent = styled.div`
     font-size: 16px;
     line-height: 1.6;
     min-height: 100px;
-    white-space: pre-wrap;  // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리
-`
+    white-space: pre-wrap; // 줄바꿈 문자 \ n 을 실제 줄바꿈으로 화면에 처리
+`;
 
 export const DetailWrapper = styled.div`
     background-color: ${props => props.theme.color.background.paper};
@@ -63,7 +63,7 @@ export const DetailHeader = styled.div`
     margin-bottom: 24px;
     padding-bottom: 24px;
     border-bottom: 1px solid ${props => props.theme.color.divider};
-`
+`;
 
 export const FormWrapper = styled.form`
     display: flex;
@@ -181,7 +181,7 @@ export const VoteSection = styled.div`
     position: relative;
 `;
 
-export const VoteCard = styled.button<{ $color?: string}>`
+export const VoteCard = styled.button<{ $color?: string }>`
     flex: 1;
     width: 100%;
     padding: 40px 20px;
@@ -195,18 +195,87 @@ export const VoteCard = styled.button<{ $color?: string}>`
     align-items: center;
     gap: 16px;
     color: ${props => props.theme.color.text.default};
-    
+
     svg {
         color: ${props => props.$color};
     }
-    
+
     h3 {
         font-size: 20px;
         font-weight: 700;
     }
-    
+
     p {
         font-size: 14px;
         color: ${props => props.theme.color.text.disabled};
+    }
+`;
+
+export const ResultSection = styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+`;
+
+export const ResultBarWrapper = styled.div`
+    display: flex;
+    width: 100%;
+    height: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    background-color: ${props => props.theme.color.divider};
+`;
+
+export const ResultBar = styled.div<{ $width?: string; $color: string }>`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 15px;
+    transition: width 1s;
+    overflow: hidden;
+    white-space: nowrap;    // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
+    width: ${props => props.$width};
+    background-color: ${props => props.$color};
+    
+    .label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .percent {
+        font-size: 18px;
+    }
+`
+
+export const ResultText = styled.p`
+    margin-top: 8px;
+    text-align: center;
+    font-size: 14px;
+    color: ${props => props.theme.color.secondary}
+`
+
+export const RevoteButton = styled.button`
+display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 16px auto 0 auto;
+    padding: 8px 16px;
+    font-weight: 600;
+    color: ${props => props.theme.color.secondary};
+    background-color: transparent;
+    border: 1px solid ${props => props.theme.color.divider};
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    
+    &:hover {
+        background-color: ${props => props.theme.color.background.default};
+        border-color: ${props => props.theme.color.secondary};
+        color: ${props => props.theme.color.text.default};
     }
 `
