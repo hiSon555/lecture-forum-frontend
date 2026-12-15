@@ -22,7 +22,7 @@ export default api;
 // api.interceptors.request.use() 메서드에 해당 내용을 매개변수에 함수로서 작성
 // 그렇게 집어넣는 함수의 매개변수 첫 자리에는 Request를 보낼 떄의 설정 정보가 들어옴
 api.interceptors.request.use(config => {
-    // 우리가 프론트엔드 프로그램에서 신분증과 사용자 정보를 갖고 있는 AuthStore에ㅐ서 토큰 정보를 꺼내다가
+    // 우리가 프론트엔드 프로그램에서 신분증과 사용자 정보를 갖고 있는 AuthStore에서 토큰 정보를 꺼내다가
     // 매 요청 때 나가는 req 택배 박스에 담아줘야 함
     const { token } = useAuthStore.getState();  // 화면이 아닌 기능의 함수는 겟스테이트로
 
