@@ -14,6 +14,7 @@ import { AdminButtonGroup } from "../../../styles/AdminStyles.ts";
 import Button from "../../../components/common/button/Button.tsx";
 import { useAuthStore } from "../../../stores/authStore.ts";
 import PostVote from "../../../components/post/PostVote.tsx";
+import PostReply from "../../../components/post/PostReply.tsx";
 
 function PostDetailPage() {
     // 글 상세 화면
@@ -108,6 +109,9 @@ function PostDetailPage() {
                         </>
                     )}
                 </AdminButtonGroup>
+
+                <PostReply postId={post.id} />
+
             </DetailWrapper>
         </PostContainer>
     );

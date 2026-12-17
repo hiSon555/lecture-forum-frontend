@@ -1,3 +1,6 @@
+import type { User } from "./user.type.ts";
+import type { Category } from "./category.type.ts";
+
 export type Post = {
     id: number;
     createdAt: Date;
@@ -10,14 +13,8 @@ export type Post = {
     option2Text: string | null;
     userId: number;
     categoryId: number;
-    user?: {
-        id: number;
-        nickName: string;
-    },
-    category?: {
-        id: number;
-        name: string;
-    }
+    user?: Pick<User, "id" | "nickName">;
+    category?: Pick<Category, "id" | "name">;
 };
 
 export type Vote = {
@@ -25,4 +22,4 @@ export type Vote = {
     option2Count: number;
     totalCount: number;
     hasVoted: boolean;
-}
+};
