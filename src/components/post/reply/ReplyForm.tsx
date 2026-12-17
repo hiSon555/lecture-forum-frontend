@@ -8,9 +8,10 @@ import replyApi from "../../../api/user/replyApi.ts";
 
 type Props = {
     postId: number;
+    loadReplyList: () => Promise<void>;
 };
 
-function ReplyForm({ postId }: Props) {
+function ReplyForm({ postId, loadReplyList }: Props) {
     // 댓글 등록을 이 안에서 구현할 텐데 필요한 값은 postId가 필요함
 
     const {
@@ -25,6 +26,7 @@ function ReplyForm({ postId }: Props) {
     const onSubmit = async (data: ReplyInputType) => {
         try {
             await replyApi.createReply(postId, data);
+            await loadReplyList();
         } catch (err) {
             alert("댓글 작성 중 오류가 발생하였습니다.");
             console.log(err);
