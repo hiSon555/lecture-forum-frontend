@@ -24,3 +24,9 @@ export const ReplyTitle = styled.h3`
         margin-left: 4px;
     }
 `
+
+export const StyledReplyForm = styled.form`
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+`

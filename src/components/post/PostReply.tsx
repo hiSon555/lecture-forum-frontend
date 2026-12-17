@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import replyApi from "../../api/user/replyApi.ts";
 import { ReplyContainer, ReplyTitle } from "../../styles/ReplyStyle.tsx";
 import { LuMessageSquare } from "react-icons/lu";
+import ReplyForm from "./reply/ReplyForm.tsx";
 
 type Props = {
     postId: number;
@@ -42,6 +43,7 @@ function PostReply({ postId }: Props) {
             댓글 <span className={"count"}>{total}</span>
         </ReplyTitle>
 
+        <ReplyForm postId={postId} />
     </ReplyContainer>;
 }
 
