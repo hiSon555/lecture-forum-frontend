@@ -30,3 +30,52 @@ export const StyledReplyForm = styled.form`
     gap: 12px;
     margin-bottom: 40px;
 `
+
+export const ReplyList = styled.div`
+    display: flex;
+    flex-direction: column;
+`;
+
+export const EmptyMessage = styled.div`
+    width: 100%;
+    padding: 40px 0;
+    color: ${props => props.theme.color.text.disabled};
+    font-size: 15px;
+`
+
+export const StyledReplyItem = styled.div`
+    padding: 24px 0;
+    border-bottom: 1px solid ${props => props.theme.color.divider};
+    
+    &:last-child {
+        border-bottom: none;
+    }
+`
+
+export const ReplyHeader = styled.div`
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    
+    .author-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        
+        strong {
+            font-size: 15px;
+        }
+        
+        .date {
+            font-size: 13px;
+            color: ${props => props.theme.color.text.disabled}
+        }
+    }
+`;
+
+export const ReplyContent = styled.div`
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+`;
