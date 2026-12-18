@@ -39,6 +39,16 @@ function PostReply({ postId }: Props) {
         loadReplyList().then(() => {});
     }, []);
 
+    // const deleteReplyFromList = (replyId: number) => {
+    //     // 지금 현재 있는 list에서 해당 댓글만 삭제해서 갱신하는 역할의 함수
+    //     // setList(현재 있는 배열을 기준으로, 매개변수로 들어온 replyId를 갖고 있는 녀석만 뺀 새로운 배열로 갱신해줘
+    //
+    //     // 배열.filter(함수) : 각 요소를 순회해가면서 조건에 일치하는 것들만 남겨서 새로운 배열을 반환
+    //     // prev.filter((현재 순회요소) => 들어온 replyId와 현재 순회요소의 id가 같지 않은 것만 남겨라)
+    //     setList((prev) => prev.filter((item) => replyId !== item.id));
+    //     setTotal((prev) => prev - 1);        // 페이지네이션은 보정해줄 수 있겠지만 화면에 19개 남는 건 어쩔 수 없음
+    // }
+
     return (
         <ReplyContainer>
             <ReplyTitle>
@@ -51,7 +61,7 @@ function PostReply({ postId }: Props) {
             <ReplyList>
                 {list.length === 0 && <EmptyMessage>등록된 댓글이 없습니다.</EmptyMessage>}
                 {list.map(item => (
-                    <ReplyItem item={item}/>
+                    <ReplyItem item={item} loadReplyList={loadReplyList}/>
                 ))}
             </ReplyList>
         </ReplyContainer>

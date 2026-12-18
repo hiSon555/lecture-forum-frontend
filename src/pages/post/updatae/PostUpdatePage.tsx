@@ -46,8 +46,8 @@ function PostUpdatePage() {
             try {
                 const result = await postApi.fetchPostById(Number(parseId));
                 setValues({
-                    title: result.title,
-                    content: result.content,
+                    title: result.post.title,
+                    content: result.post.content,
                 });
             } catch (err) {
                 console.log(err);
