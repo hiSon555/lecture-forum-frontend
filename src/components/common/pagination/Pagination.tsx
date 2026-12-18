@@ -6,12 +6,15 @@ type Props = {
     totalPage: number; // 전체 페이지 수
     onPageChange: (page: number) => void; // 버튼을 눌렀을 때, 발동해야 되는 함수
     maxVisiblePages?: number; // 화면에 몇 개 버튼을 배치할지
-    small: boolean;
+    small?: boolean;
 };
 
 function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5, small }: Props) {
     if (totalPage <= 1) {
         return null;
+    }
+    if (small === undefined) {
+        small = true;
     }
 
     // 현재 페이지가 속한 블록 구하기 => 블록의 시작점을 구해야 함

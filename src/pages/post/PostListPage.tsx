@@ -80,7 +80,7 @@ function PostListPage() {
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/post/${item.id}`}>{item.title}</Link>
+                                    <Link to={`/post/${item.id}`}>{item.title} {item._count && `(${item._count.replies} / ${item._count.votes})`}</Link>
                                 </BoardTd>
                                 <BoardTd>{item.user && item.user.nickName}</BoardTd>
                                 <BoardTd>

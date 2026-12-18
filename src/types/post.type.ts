@@ -15,6 +15,7 @@ export type Post = {
     categoryId: number;
     user?: Pick<User, "id" | "nickName">;
     category?: Pick<Category, "id" | "name">;
+    _count?: { replies: number; votes: number };
 };
 
 export type Vote = {
