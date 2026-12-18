@@ -13,7 +13,7 @@ type Props = {
     loadReplyList: () => Promise<void>;
     isEditing?: boolean;
     reply?: Reply;
-    setIsEditing: Dispatch<SetStateAction<boolean>>
+    setIsEditing?: Dispatch<SetStateAction<boolean>>
 };
 
 function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Props) {
@@ -45,7 +45,7 @@ function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Pr
 
     const onSubmit = async (data: ReplyInputType) => {
         try {
-            if (isEditing && reply) {
+            if (isEditing && reply && setIsEditing) {
                 await replyApi.updateReply(reply.id, data);
                 setIsEditing(false);
             } else {
