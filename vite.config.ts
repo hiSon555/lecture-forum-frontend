@@ -3,5 +3,14 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
-})
+    plugins: [react()],
+        oxc: {
+    plugins: {
+        styledComponents: {
+            displayName: true,
+                ssr: true,
+                fileName: true,
+        },
+    },
+},
+});

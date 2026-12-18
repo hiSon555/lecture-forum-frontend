@@ -29,6 +29,7 @@ export const AdminButtonGroup = styled.div<{ $align?: "left" | "right" | "center
     display: flex;
     gap: 12px;
     align-items: center;
+    margin: 16px 0;
     justify-content: ${props => (props.$align === "right" ? "flex-end" : props.$align === "center" ? "center" : "flex-start")};
 `;
 

@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const ReplyContainer = styled.div`
-    margin-top: 40px;
+    margin-top: 20px;
     padding-top: 30px;
     border-top: 2px solid ${props => props.theme.color.divider};
 `;
@@ -77,4 +77,9 @@ export const ReplyContent = styled.div`
     line-height: 1.5;
     white-space: pre-wrap;
     word-break: break-word;
+`;
+
+export const ReplyCount = styled.span`
+    color: ${props => props.theme.color.text.disabled};
+    font-size: 12px;
 `;

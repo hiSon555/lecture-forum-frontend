@@ -8,11 +8,14 @@ import {
     PostContainer,
     PostPageHeader,
     PostTitle,
+    PostTitleLink,
+    VoteCount,
 } from "../../styles/PostStyle.tsx";
 import type { Post } from "../../types/post.type.ts";
 import { useEffect, useState } from "react";
 import postApi from "../../api/user/postApi.ts";
 import Pagination from "../../components/common/pagination/Pagination.tsx";
+import { ReplyCount } from "../../styles/ReplyStyle.tsx";
 
 function PostListPage() {
     // /category/:id
@@ -44,7 +47,7 @@ function PostListPage() {
     const onPageChange = (page: number) => {
         searchParams.set("page", page.toString());
         setSearchParams(searchParams);
-    }
+    };
 
     return (
         <PostContainer>
@@ -73,14 +76,24 @@ function PostListPage() {
                         </tr>
                     </thead>
                     <tbody>
-                    {list.length === 0 && <tr>
-                        <BoardTd colSpan={5}>아직 작성된 게시글이 없습니다.</BoardTd>
-                    </tr>}
+                        {list.length === 0 && (
+                            <tr>
+                                <BoardTd colSpan={5}>아직 작성된 게시글이 없습니다.</BoardTd>
+                            </tr>
+                        )}
                         {list.map(item => (
                             <tr key={item.id}>
                                 <BoardTd>{item.id}</BoardTd>
                                 <BoardTd className={"title-cell"}>
-                                    <Link to={`/post/${item.id}`}>{item.title} {item._count && `(${item._count.replies} / ${item._count.votes})`}</Link>
+                                    <PostTitleLink to={`/post/${item.id}`}>
+                                        {item.title}{" "}
+                                        {item._count && (
+                                            <>
+                                                <ReplyCount>{item._count.replies} 댓글 ·</ReplyCount>
+                                                <VoteCount>{item._count.votes} 투표</VoteCount>
+                                            </>
+                                        )}
+                                    </PostTitleLink>
                                 </BoardTd>
                                 <BoardTd>{item.user && item.user.nickName}</BoardTd>
                                 <BoardTd>
@@ -88,7 +101,13 @@ function PostListPage() {
                                         Date 클래스의 메서드 중 toLocaleString()
                                         .toLocaleString(해당지역, 옵션객체)
                                     */}
-                                    {new Date(item.createdAt).toLocaleString("ko-KR", {year: "numeric", month: "2-digit", day: "2-digit", hour: "numeric", minute: "numeric"})}
+                                    {new Date(item.createdAt).toLocaleString("ko-KR", {
+                                        year: "numeric",
+                                        month: "2-digit",
+                                        day: "2-digit",
+                                        hour: "numeric",
+                                        minute: "numeric",
+                                    })}
                                 </BoardTd>
                                 <BoardTd>{item.views}</BoardTd>
                             </tr>
@@ -97,7 +116,11 @@ function PostListPage() {
                 </BoardTable>
             </BoardWrapper>
 
-            <Pagination currentPage={page} totalPage={Math.ceil(total / SIZE)} onPageChange={onPageChange} />
+            <Pagination
+                currentPage={page}
+                totalPage={Math.ceil(total / SIZE)}
+                onPageChange={onPageChange}
+            />
         </PostContainer>
     );
 }

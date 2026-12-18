@@ -9,12 +9,9 @@ type Props = {
     small?: boolean;
 };
 
-function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5, small }: Props) {
+function Pagination({ currentPage, totalPage, onPageChange, maxVisiblePages = 5, small = true }: Props) {
     if (totalPage <= 1) {
         return null;
-    }
-    if (small === undefined) {
-        small = true;
     }
 
     // 현재 페이지가 속한 블록 구하기 => 블록의 시작점을 구해야 함

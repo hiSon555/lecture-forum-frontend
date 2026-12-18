@@ -1,4 +1,5 @@
 import styled from "styled-components";
+import { Link } from "react-router";
 
 export const PostContainer = styled.div`
     width: 100%;
@@ -22,6 +23,16 @@ export const PostTitle = styled.h2`
         font-size: 14px;
         font-weight: 400;
         color: ${props => props.theme.color.secondary};
+    }
+`;
+
+export const PostTitleLink = styled(Link)`
+    color: ${props => props.theme.color.text.default};
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        color: ${props => props.theme.color.primary};
     }
 `;
 
@@ -209,6 +220,11 @@ export const VoteCard = styled.button<{ $color?: string }>`
         font-size: 14px;
         color: ${props => props.theme.color.text.disabled};
     }
+`;
+
+export const VoteCount = styled.span`
+    color: #a78bca;
+    font-size: 12px;
 `;
 
 export const ResultSection = styled.div`
