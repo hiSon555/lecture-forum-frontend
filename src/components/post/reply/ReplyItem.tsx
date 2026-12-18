@@ -3,14 +3,18 @@ import { ReplyContent, ReplyHeader, StyledReplyItem } from "../../../styles/Repl
 import {useAuthStore} from "../../../stores/authStore.ts";
 import Button from "../../common/button/Button.tsx";
 import replyApi from "../../../api/user/replyApi.ts";
+import {useState} from "react";
+import ReplyForm from "./ReplyForm.tsx";
 
 type Props = {
     item: Reply;
     loadReplyList: () => Promise<void>;
+    postId: number;
 };
 
-function ReplyItem({ item, loadReplyList }: Props) {
+function ReplyItem({ item, loadReplyList, postId }: Props) {
     const { user } = useAuthStore();
+    const [isEditing, setIsEditing] = useState(false);
 
     const handleDelete = async (): Promise<void> => {
         try {
@@ -42,8 +46,8 @@ function ReplyItem({ item, loadReplyList }: Props) {
                 </div>
                 {item.user.id === user?.id && (
                     <div style={{ display: "flex", gap: "6px" }}>
-                        <Button color={"warning"} variant={"text"} onClick={}>
-                            수정
+                        <Button color={"warning"} variant={"text"} onClick={() => setIsEditing(!isEditing)}>
+                            {isEditing ? "취소" : "수정"}
                         </Button>
                         <Button color={"error"} variant={"text"} onClick={handleDelete}>
                             삭제
@@ -51,7 +55,7 @@ function ReplyItem({ item, loadReplyList }: Props) {
                     </div>
                 )}
             </ReplyHeader>
-            <ReplyContent>{item.content}</ReplyContent>
+            {isEditing ? <ReplyForm postId={postId} reply={item} loadReplyList={loadReplyList} isEditing={isEditing} setIsEditing={setIsEditing}/> : <ReplyContent>{item.content}</ReplyContent>}
         </StyledReplyItem>
     );
 }

@@ -28,7 +28,6 @@ export const ReplyTitle = styled.h3`
 export const StyledReplyForm = styled.form`
     display: flex;
     gap: 12px;
-    margin-bottom: 40px;
 `
 
 export const ReplyList = styled.div`

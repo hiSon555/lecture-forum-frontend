@@ -16,6 +16,11 @@ const fetchReplyList = async (postId: number, page: number, size: number): Promi
 const createReply = async (postId: number, input: ReplyInputType): Promise<Reply> => {
     const response = await axiosInstance.post(`/reply/${postId}`, input);
     return response.data.data;
+};
+
+const updateReply = async (replyId: number, input: ReplyInputType): Promise<Reply> => {
+    const response = await axiosInstance.put(`/reply/${replyId}`, input);
+    return response.data.data;
 }
 
 const deleteReply = async (replyId: number) => {
@@ -25,5 +30,6 @@ const deleteReply = async (replyId: number) => {
 export default {
     fetchReplyList,
     createReply,
+    updateReply,
     deleteReply,
 };
