@@ -23,6 +23,7 @@ function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Pr
         register,
         handleSubmit,
         setValue,
+        reset,
         formState: { errors, isSubmitting },
     } = useForm<ReplyInputType>({
         resolver: zodResolver(replySchema),
@@ -50,6 +51,7 @@ function ReplyForm({ postId, loadReplyList, isEditing, reply, setIsEditing }: Pr
                 setIsEditing(false);
             } else {
                 await replyApi.createReply(postId, data);
+                reset();
             }
             await loadReplyList();
         } catch (err) {
