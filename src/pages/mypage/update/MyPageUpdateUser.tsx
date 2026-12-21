@@ -53,7 +53,7 @@ function MyPageUpdateUser() {
         };
 
         loadUser().then();
-    }, []);
+    }, [setValues, navigate, updateUser]);
 
     const onSubmit = async (input: UpdateUserInputType) => {
         try {
@@ -117,7 +117,7 @@ function MyPageUpdateUser() {
                             color={"success"}
                             variant={"contained"}
                             type={"submit"}
-                            onSubmit={isSubmitting}>
+                            disabled={isSubmitting}>
                             변경
                         </Button>
                     </AdminButtonGroup>
