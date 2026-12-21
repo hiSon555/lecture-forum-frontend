@@ -12,6 +12,7 @@ type AuthState = {
     // '로그인'이라고 하는 행위가 일어날 때, zustand가 해야 하는 일만 적음
     login: (user: User, token: string) => void; // token과 user의 항목을 받아서 저장하고, isLoggedIn을 true로 바꾸는 일
     logout: VoidFunction; // token과 user의 항목의 값을 비우고, isLoggedIn을 false로 바꾸는 일
+    updateUser: (user: User) => void;   // 사용자 정보만 바꾸는 일
 };
 
 export const useAuthStore = create<AuthState>()(
@@ -22,6 +23,7 @@ export const useAuthStore = create<AuthState>()(
             user: null,
             login: (user: User, token: string) => set({ isLoggedIn: true, token, user }),
             logout: () => set({ isLoggedIn: false, token: null, user: null }),
+            updateUser: (user: User) => set({ user }),
         }),
         { name: "auth-storage" },
     ),

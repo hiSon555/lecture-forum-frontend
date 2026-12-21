@@ -17,6 +17,7 @@ import PostCreatePage from "../pages/post/create/PostCreatePage.tsx";
 import PostDetailPage from "../pages/post/detail/PostDetailPage.tsx";
 import PostUpdatePage from "../pages/post/updatae/PostUpdatePage.tsx";
 import MyPageLayout from "../components/layout/MyPageLayout.tsx";
+import MyPageUpdateUser from "../pages/mypage/update/MyPageUpdateUser.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서 "로더(loader)" 라는 기능을 제공함
@@ -96,11 +97,11 @@ const router = createBrowserRouter([
             {
                 path: "mypage",
                 element: <MyPageLayout />,
+                loader: userLoader,
                 children: [
-                    { path: "update-user", element: <></>}
-
-                ]
-            }
+                    { path: "update-user", element: <MyPageUpdateUser /> },
+                ],
+            },
         ],
     },
     {
