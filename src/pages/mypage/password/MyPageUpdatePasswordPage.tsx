@@ -14,6 +14,7 @@ import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import Button from "../../../components/common/button/Button.tsx";
 import { AdminButtonGroup } from "../../../styles/AdminStyles.ts";
 import { isAxiosError } from "axios";
+import userApi from "../../../api/user/userApi.ts";
 
 function MyPageUpdatePasswordPage() {
     const {
@@ -51,7 +52,7 @@ function MyPageUpdatePasswordPage() {
                 </PostTitle>
             </PostPageHeader>
 
-            <FormWrapper onsubmit={handleSubmit(onsubmit)}>
+            <FormWrapper onSubmit={handleSubmit(onsubmit)}>
                 <InputGroup
                     label={"현재 비밀번호"}
                     id={"prevPassword"}

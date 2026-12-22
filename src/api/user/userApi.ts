@@ -22,6 +22,8 @@ const updatePassword = async (input: Omit<UpdatePasswordInputType, "confirmPassw
     return response.data.data;
 }
 
+
+
 export default {
     getMe,
     updateUser,

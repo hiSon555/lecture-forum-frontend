@@ -12,7 +12,6 @@ import {
     PostContainer,
     PostPageHeader,
 } from "../../../styles/PostStyle.tsx";
-import Card from "../../../components/common/card/Card.tsx";
 import InputGroup from "../../../components/common/input/InputGroup.tsx";
 import { useAuthStore } from "../../../stores/authStore.ts";
 import { AdminButtonGroup } from "../../../styles/AdminStyles.ts";
@@ -82,47 +81,45 @@ function MyPageUpdateUser() {
                 </PostTitle>
             </PostPageHeader>
 
-            <Card>
-                <FormWrapper onSubmit={handleSubmit(onSubmit)}>
-                    <InputGroup
-                        label={"아이디"}
-                        id={"username"}
-                        readOnly={true} // 읽기 전용
-                        disabled={true} // 사용(선택) 불가
-                        value={user?.username}
-                    />
-                    <InputGroup
-                        label={"닉네임"}
-                        id={"nickName"}
-                        registerObj={register("nickName")}
-                        placeholder={"새로운 닉네임을 입력해주세요."}
-                        errorMessage={errors.nickName?.message}
-                    />
-                    <InputGroup
-                        label={"이메일"}
-                        id={"email"}
-                        registerObj={register("email")}
-                        placeholder={"새로운 이메일을 입력해주세요."}
-                        errorMessage={errors.email?.message}
-                    />
-                    <InputGroup
-                        label={"전화번호"}
-                        id={"phoneNumber"}
-                        registerObj={register("phoneNumber")}
-                        placeholder={"010-xxxx-xxxx"}
-                        errorMessage={errors.phoneNumber?.message}
-                    />
-                    <AdminButtonGroup $align={"right"}>
-                        <Button
-                            color={"success"}
-                            variant={"contained"}
-                            type={"submit"}
-                            disabled={isSubmitting}>
-                            변경
-                        </Button>
-                    </AdminButtonGroup>
-                </FormWrapper>
-            </Card>
+            <FormWrapper onSubmit={handleSubmit(onSubmit)}>
+                <InputGroup
+                    label={"아이디"}
+                    id={"username"}
+                    readOnly={true} // 읽기 전용
+                    disabled={true} // 사용(선택) 불가
+                    value={user?.username}
+                />
+                <InputGroup
+                    label={"닉네임"}
+                    id={"nickName"}
+                    registerObj={register("nickName")}
+                    placeholder={"새로운 닉네임을 입력해주세요."}
+                    errorMessage={errors.nickName?.message}
+                />
+                <InputGroup
+                    label={"이메일"}
+                    id={"email"}
+                    registerObj={register("email")}
+                    placeholder={"새로운 이메일을 입력해주세요."}
+                    errorMessage={errors.email?.message}
+                />
+                <InputGroup
+                    label={"전화번호"}
+                    id={"phoneNumber"}
+                    registerObj={register("phoneNumber")}
+                    placeholder={"010-xxxx-xxxx"}
+                    errorMessage={errors.phoneNumber?.message}
+                />
+                <AdminButtonGroup $align={"right"}>
+                    <Button
+                        color={"success"}
+                        variant={"contained"}
+                        type={"submit"}
+                        disabled={isSubmitting}>
+                        변경
+                    </Button>
+                </AdminButtonGroup>
+            </FormWrapper>
         </PostContainer>
     );
 }
