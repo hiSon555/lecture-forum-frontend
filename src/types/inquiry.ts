@@ -1,3 +1,5 @@
+import type { User } from "./user.type.ts";
+
 export type Inquiry = {
     id: number;
     createdAt: Date;
@@ -8,4 +10,5 @@ export type Inquiry = {
     answer: string | null;
     answeredAt: Date | null;
     userId: number;
+    user?: Pick<User, "id" | "nickName">
 };
