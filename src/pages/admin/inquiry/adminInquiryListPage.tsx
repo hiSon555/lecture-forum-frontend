@@ -1,6 +1,6 @@
 import { useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
-import type { Inquiry } from "../../../types/inquiry.ts";
+import type { InquiryType } from "../../../types/inquiry.type.ts";
 import adminInquiryApi from "../../../api/admin/adminInquiryApi.ts";
 import {
     BoardTable,
@@ -18,7 +18,7 @@ function AdminInquiryListPage() {
     const page = Number(searchParams.get("page")) || 1;
     const SIZE = 20;
 
-    const [list, setList] = useState<Inquiry[]>([]);
+    const [list, setList] = useState<InquiryType[]>([]);
     const [total, setTotal] = useState(0);
 
     useEffect(() => {

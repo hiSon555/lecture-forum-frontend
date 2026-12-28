@@ -1,12 +1,12 @@
 import { AnswerBox, AnswerHeader } from "../../styles/InquiryStyle.tsx";
 import { DetailContent } from "../../styles/PostStyle.tsx";
-import type { Inquiry } from "../../types/inquiry.ts";
+import type { InquiryType } from "../../types/inquiry.type.ts";
 import { AdminButtonGroup } from "../../styles/AdminStyles.ts";
 import Button from "../common/button/Button.tsx";
 import adminInquiryApi from "../../api/admin/adminInquiryApi.ts";
 
 type Props = {
-    inquiry: Inquiry;
+    inquiry: InquiryType;
     loadInquiry: () => Promise<void>;
     setIsEdit: (value: boolean | ((prevState: boolean) => boolean)) => void;
     // const setIsEdit: React. "Dispatch"<React.SetStateAction<boolean>>

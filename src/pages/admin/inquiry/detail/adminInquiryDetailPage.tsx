@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import {useCallback, useEffect, useState } from "react";
-import type { Inquiry } from "../../../../types/inquiry.ts";
+import type { InquiryType } from "../../../../types/inquiry.type.ts";
 import adminInquiryApi from "../../../../api/admin/adminInquiryApi.ts";
 import {
     DetailContent,
@@ -19,7 +19,7 @@ function AdminInquiryDetailPage() {
     const { inquiryId } = useParams<{ inquiryId: string }>();
     const navigate = useNavigate();
 
-    const [inquiry, setInquiry] = useState<Inquiry | null>(null);
+    const [inquiry, setInquiry] = useState<InquiryType | null>(null);
     const [isEdit, setIsEdit] = useState(false);
 
     // useCallback을 안 썼을 때의 문제점

@@ -1,12 +1,12 @@
 import axiosInstance from "../axiosInstance.ts";
 import type { PaginationResponseType } from "../../types/common.type.ts";
-import type { Inquiry } from "../../types/inquiry.ts";
+import type { InquiryType } from "../../types/inquiry.type.ts";
 import type { InquiryInputType } from "../../schemas/inquiry/InquirySchema.ts";
 
 const getInquiryList = async (
     page: number,
     size: number,
-): Promise<PaginationResponseType<Inquiry>> => {
+): Promise<PaginationResponseType<InquiryType>> => {
     const response = await axiosInstance.get("/inquiry", {
         params: {
             page,
@@ -16,17 +16,17 @@ const getInquiryList = async (
     return response.data.data;
 };
 
-const getInquiry = async (id: number): Promise<Inquiry> => {
+const getInquiry = async (id: number): Promise<InquiryType> => {
     const response = await axiosInstance.get(`/inquiry/${id}`, {});
     return response.data.data;
 };
 
-const createInquiry = async (input: InquiryInputType): Promise<Inquiry> => {
+const createInquiry = async (input: InquiryInputType): Promise<InquiryType> => {
     const response = await axiosInstance.post("/inquiry", input);
     return response.data.data;
 };
 
-const updateInquiry = async (id: number, input: InquiryInputType): Promise<Inquiry> => {
+const updateInquiry = async (id: number, input: InquiryInputType): Promise<InquiryType> => {
     const response = await axiosInstance.patch(`/inquiry/${id}`, input);
     return response.data.data;
 }

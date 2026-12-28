@@ -1,6 +1,6 @@
 import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
-import type { Inquiry } from "../../../../types/inquiry.ts";
+import type { InquiryType } from "../../../../types/inquiry.type.ts";
 import inquiryApi from "../../../../api/user/inquiryApi.ts";
 import {
     DetailContent,
@@ -18,9 +18,9 @@ function InquiryDetailPage() {
     const { id } = useParams<string>();
     const navigate = useNavigate();
 
-    const [inquiry, setInquiry] = useState<Inquiry | null>(null);
+    const [inquiry, setInquiry] = useState<InquiryType | null>(null);
 
-    const loadInquiry = async () => {
+    const loadInquiry = (async () => {
         const parseId = Number(id);
         if (isNaN(parseId)) return;
 
@@ -31,7 +31,7 @@ function InquiryDetailPage() {
             console.log(err);
             alert("1:1 문의 글을 불러오는데 실패했습니다.");
         }
-    };
+    });
 
     useEffect(() => {
         loadInquiry().then();

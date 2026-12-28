@@ -6,13 +6,13 @@ import {
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AdminButtonGroup, AdminForm } from "../../styles/AdminStyles.ts";
 import TextareaGroup from "../common/textarea/TextareaGroup.tsx";
-import type { Inquiry } from "../../types/inquiry.ts";
+import type { InquiryType } from "../../types/inquiry.type.ts";
 import adminInquiryApi from "../../api/admin/adminInquiryApi.ts";
 import Button from "../common/button/Button.tsx";
 import { type Dispatch, type SetStateAction, useEffect } from "react";
 
 type Props = {
-    inquiry: Inquiry;
+    inquiry: InquiryType;
     loadInquiry: () => Promise<void>;
     isEdit: boolean;
     setIsEdit: Dispatch<SetStateAction<boolean>>;

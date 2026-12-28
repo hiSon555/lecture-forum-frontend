@@ -1,6 +1,6 @@
 import type { User } from "./user.type.ts";
 
-export type Inquiry = {
+export type InquiryType = {
     id: number;
     createdAt: Date;
     updatedAt: Date;
