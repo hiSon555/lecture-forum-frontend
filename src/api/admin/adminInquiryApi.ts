@@ -1,12 +1,13 @@
 import axiosInstance from "../axiosInstance.ts";
 import type { PaginationResponseType } from "../../types/common.type.ts";
 import type { Inquiry } from "../../types/inquiry.ts";
+import type { InquiryAnswerInputType } from "../../schemas/inquiry/InquiryAnswerSchema.ts";
 
 const getInquiryList = async (
     page: number,
     size: number,
 ): Promise<PaginationResponseType<Inquiry>> => {
-    const response = await axiosInstance.get(`/admin/inquirys`, {
+    const response = await axiosInstance.get(`/admin/inquiry`, {
         params: {
             page,
             size,
@@ -15,6 +16,18 @@ const getInquiryList = async (
     return response.data.data;
 };
 
+const getInquiry = async (id: number): Promise<Inquiry> => {
+    const response = await axiosInstance.get(`/admin/inquiry/${id}`);
+    return response.data.data;
+}
+
+const createInquiryAnswer = async (id: number, input: InquiryAnswerInputType): Promise<Inquiry> => {
+    const response = await axiosInstance.post(`/admin/inquiry/${id}`, input);
+    return response.data.data;
+}
+
 export default {
     getInquiryList,
+    getInquiry,
+    createInquiryAnswer
 };
