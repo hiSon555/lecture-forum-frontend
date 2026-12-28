@@ -19,15 +19,20 @@ const getInquiryList = async (
 const getInquiry = async (id: number): Promise<Inquiry> => {
     const response = await axiosInstance.get(`/admin/inquiry/${id}`);
     return response.data.data;
-}
+};
 
-const createInquiryAnswer = async (id: number, input: InquiryAnswerInputType): Promise<Inquiry> => {
+const inquiryAnswer = async (id: number, input: InquiryAnswerInputType): Promise<Inquiry> => {
     const response = await axiosInstance.post(`/admin/inquiry/${id}`, input);
     return response.data.data;
+};
+
+const deleteInquiryAnswer = async (id: number): Promise<void> => {
+    await axiosInstance.delete(`/admin/inquiry/${id}`);
 }
 
 export default {
     getInquiryList,
     getInquiry,
-    createInquiryAnswer
+    inquiryAnswer,
+    deleteInquiryAnswer,
 };

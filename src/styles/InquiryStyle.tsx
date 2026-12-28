@@ -10,10 +10,6 @@ export const AnswerBox = styled.div`
     .answer-content {
         padding-top: 16px;
     }
-    
-    div {
-        margin-top: 6px;
-    }
 `;
 
 export const AnswerHeader = styled.div`

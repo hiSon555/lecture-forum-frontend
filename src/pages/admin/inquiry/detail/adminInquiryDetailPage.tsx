@@ -20,6 +20,7 @@ function AdminInquiryDetailPage() {
     const navigate = useNavigate();
 
     const [inquiry, setInquiry] = useState<Inquiry | null>(null);
+    const [isEdit, setIsEdit] = useState(false);
 
     const loadInquiry = async () => {
         const parseId = Number(inquiryId);
@@ -64,10 +65,19 @@ function AdminInquiryDetailPage() {
                 </DetailHeader>
                 <DetailContent>{inquiry.content}</DetailContent>
 
-                {inquiry.answer ? (
-                    <AdminInquiryAnswerBox inquiry={inquiry} />
+                {inquiry.answer && !isEdit ? (
+                    <AdminInquiryAnswerBox
+                        inquiry={inquiry}
+                        loadInquiry={loadInquiry}
+                        setIsEdit={setIsEdit}
+                    />
                 ) : (
-                    <AdminInquiryAnswerForm inquiry={inquiry} loadInquiry={loadInquiry} />
+                    <AdminInquiryAnswerForm
+                        inquiry={inquiry}
+                        loadInquiry={loadInquiry}
+                        isEdit={isEdit}
+                        setIsEdit={setIsEdit}
+                    />
                 )}
 
                 <AdminButtonGroup $align={"right"}>
