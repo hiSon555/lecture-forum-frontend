@@ -50,11 +50,11 @@ const NavItem = styled(Link)`
     font-weight: 600;
     color: ${props => props.theme.color.text.default};
     transition: all 0.2s;
-    
+
     &:hover {
         color: ${props => props.theme.color.primary};
     }
-`
+`;
 
 const NavGroup = styled.nav`
     display: flex;
@@ -100,6 +100,9 @@ function MainHeader() {
                 </Nav>
 
                 <NavGroup>
+                    <Button color={"primary"} variant={"text"} as={Link} to={"notice"}>
+                        공지사항
+                    </Button>
                     <Button
                         color={theme === "light" ? "warning" : "info"}
                         variant={"icon"}
@@ -108,10 +111,14 @@ function MainHeader() {
                     </Button>
                     {isLoggedIn && user ? (
                         <>
-                            <Button color={"primary"} variant={"icon"} as={Link} to={"/mypage/update-user"}>
+                            <Button
+                                color={"primary"}
+                                variant={"icon"}
+                                as={Link}
+                                to={"/mypage/update-user"}>
                                 <FiUser size={20} />
                             </Button>
-                            { user.role === RoleType.ADMIN && (
+                            {user.role === RoleType.ADMIN && (
                                 <Button color={"primary"} variant={"icon"} as={Link} to={"/admin"}>
                                     <FiSettings size={20} />
                                 </Button>

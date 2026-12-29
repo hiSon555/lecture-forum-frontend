@@ -101,10 +101,11 @@ function PostUpdatePage() {
                     항목을 입력하면 상세 페이지에 실시간 투표 선택지가 생성됩니다.
                 </VoteSectionDescription>
 
-                <AdminButtonGroup>
+                <AdminButtonGroup $align={"right"}>
                     <Button
                         color={"primary"}
                         variant={"text"}
+                        type={"button"}
                         onClick={() => {
                             navigate(-1);
                         }}>

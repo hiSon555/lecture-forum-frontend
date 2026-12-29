@@ -57,7 +57,7 @@ function AdminInquiryAnswerForm({ inquiry, loadInquiry, isEdit, setIsEdit }: Pro
                 errorMessage={errors.answer?.message}
                 registerObj={register("answer")}
             />
-            <AdminButtonGroup>
+            <AdminButtonGroup $align={"right"}>
                 {isEdit && (
                     <Button color={"warning"} variant={"contained"} onClick={() => setIsEdit(false)}>수정 취소</Button>
                 )}

@@ -17,6 +17,13 @@ export const AdminPageHeader = styled.div`
 export const AdminTitle = styled.h2`
     font-size: 24px;
     font-weight: 700;
+    
+    small {
+        margin-left: 20px;
+        font-size: 14px;
+        font-weight: 400;
+        color: ${props => props.theme.color.secondary};
+    }
 `;
 
 export const AdminForm = styled.form`

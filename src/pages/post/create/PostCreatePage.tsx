@@ -24,7 +24,6 @@ import Button from "../../../components/common/button/Button.tsx";
 import postApi from "../../../api/user/postApi.ts";
 
 function PostCreatePage() {
-    console.log("PostCreatePage 렌더링");
     // 이 게시판을 통해 사용자가 글을 남기면 자동으로 '경제(id:1)'라는 카테고리에 등록된 게시글이 되어야 함
     const { categoryId } = useParams<{ categoryId: string }>();
     // 주소에 존재하는 categoryId의 값을 꺼내오는 타이밍이 존재

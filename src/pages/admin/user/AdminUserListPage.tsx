@@ -7,6 +7,7 @@ import {
     AdminLoadingText,
     AdminPageHeader,
     AdminTable,
+    AdminTd,
     AdminTh,
     AdminTitle,
 } from "../../../styles/AdminStyles.ts";
@@ -100,14 +101,16 @@ function AdminUserListPage() {
                 ) : (
                     <AdminTable>
                         <thead>
-                            <AdminTh $width={"5%"}>ID</AdminTh>
-                            <AdminTh $width={"15%"}>아이디</AdminTh>
-                            <AdminTh $width={"15%"}>닉네임</AdminTh>
-                            <AdminTh $width={"20%"}>이메일</AdminTh>
-                            <AdminTh $width={"10%"}>권한</AdminTh>
-                            <AdminTh $width={"10%"}>상태</AdminTh>
-                            <AdminTh $width={"15%"}>가입일</AdminTh>
-                            <AdminTh $width={"10%"}>관리</AdminTh>
+                            <tr>
+                                <AdminTh $width={"5%"}>ID</AdminTh>
+                                <AdminTh $width={"15%"}>아이디</AdminTh>
+                                <AdminTh $width={"15%"}>닉네임</AdminTh>
+                                <AdminTh $width={"20%"}>이메일</AdminTh>
+                                <AdminTh $width={"10%"}>권한</AdminTh>
+                                <AdminTh $width={"10%"}>상태</AdminTh>
+                                <AdminTh $width={"15%"}>가입일</AdminTh>
+                                <AdminTh $width={"10%"}>관리</AdminTh>
+                            </tr>
                         </thead>
                         <tbody>
                             {list.length === 0 && (
@@ -117,27 +120,27 @@ function AdminUserListPage() {
                             )}
                             {list.map(item => (
                                 <tr key={item.id}>
-                                    <AdminTh>{item.id}</AdminTh>
-                                    <AdminTh>{item.username}</AdminTh>
-                                    <AdminTh>{item.nickName}</AdminTh>
-                                    <AdminTh>{item.email}</AdminTh>
-                                    <AdminTh>
+                                    <AdminTd>{item.id}</AdminTd>
+                                    <AdminTd>{item.username}</AdminTd>
+                                    <AdminTd>{item.nickName}</AdminTd>
+                                    <AdminTd>{item.email}</AdminTd>
+                                    <AdminTd>
                                         <Badge
                                             color={
                                                 item.role === RoleType.ADMIN ? "error" : "primary"
                                             }>
                                             {item.role === RoleType.ADMIN ? "관리자" : "일반"}
                                         </Badge>{" "}
-                                    </AdminTh>
-                                    <AdminTh>
+                                    </AdminTd>
+                                    <AdminTd>
                                         <Badge color={item.deletedAt ? "default" : "success"}>
                                             {item.deletedAt ? "탈퇴" : "정상"}
                                         </Badge>
-                                    </AdminTh>
-                                    <AdminTh>
+                                    </AdminTd>
+                                    <AdminTd>
                                         {new Date(item.createdAt).toLocaleDateString()}
-                                    </AdminTh>
-                                    <AdminTh>
+                                    </AdminTd>
+                                    <AdminTd>
                                         <AdminButtonGroup>
                                             <Button
                                                 color={"primary"}
@@ -157,7 +160,7 @@ function AdminUserListPage() {
                                                 </Button>
                                             )}
                                         </AdminButtonGroup>
-                                    </AdminTh>
+                                    </AdminTd>
                                 </tr>
                             ))}
                         </tbody>

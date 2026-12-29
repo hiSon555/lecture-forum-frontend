@@ -24,6 +24,7 @@ function AdminInquiryAnswerBox({ inquiry, loadInquiry, setIsEdit }: Props) {
         try {
             await adminInquiryApi.deleteInquiryAnswer(inquiry.id);
             await loadInquiry();
+            alert("답변이 삭제되었습니다.")
         } catch (err) {
             console.log(err);
             alert("답변 삭제 시 오류가 발생되었습니다.");

@@ -51,7 +51,9 @@ function AdminAside() {
         { path: "/admin/notice", label: "공지사항 관리", icon: <FiBell size={18} /> },
         { path: "/admin/inquiry", label: "1:1 문의 관리", icon: <FiMessageSquare size={18} /> },
         { path: "/", label: "서비스로 돌아가기", icon: <FiHome size={18} /> },
-    ]
+    ];
+
+
 
     return (
         <AdminSidebar>

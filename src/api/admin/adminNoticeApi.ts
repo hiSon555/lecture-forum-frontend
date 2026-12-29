@@ -8,7 +8,7 @@ const createNotice = async (input: NoticeInputType): Promise<Notice> => {
 };
 
 const updateNotice = async (id: number, input: NoticeInputType): Promise<Notice> => {
-    const response = await axiosInstance.patch(`/admin/notice${id}`, input);
+    const response = await axiosInstance.patch(`/admin/notice/${id}`, input);
     return response.data.data;
 };
 

@@ -25,6 +25,12 @@ import InquiryDetailPage from "../pages/mypage/inquiry/detail/InquiryDetailPage.
 import InquiryUpdatePage from "../pages/mypage/inquiry/update/inquiryUpdatePage.tsx";
 import AdminInquiryListPage from "../pages/admin/inquiry/adminInquiryListPage.tsx";
 import AdminInquiryDetailPage from "../pages/admin/inquiry/detail/adminInquiryDetailPage.tsx";
+import NoticeListPage from "../pages/notice/NoticeListPage.tsx";
+import NoticeDetailPage from "../pages/notice/detail/NoticeDetailPage.tsx";
+import AdminNoticeListPage from "../pages/admin/notice/AdminNoticeListPage.tsx";
+import AdminNoticeCreatePage from "../pages/admin/notice/create/AdminNoticeCreatePage.tsx";
+import AdminNoticeDetailPage from "../pages/admin/notice/detail/AdminNoticeDetailPage.tsx";
+import AdminNoticeUpdatePage from "../pages/admin/notice/update/AdminNoticeUpdatePage.tsx";
 
 // express(백엔드)에서 처럼, 검증 절차를 통해 사용자의 진입을 막을 필요가 있음
 // react-router 패키지에서 "로더(loader)" 라는 기능을 제공함
@@ -124,6 +130,13 @@ const router = createBrowserRouter([
                     },
                 ],
             },
+            {
+                path: "notice",
+                children: [
+                    { index: true, element: <NoticeListPage /> },
+                    { path: ":id", element: <NoticeDetailPage /> },
+                ],
+            },
         ],
     },
     {
@@ -150,10 +163,24 @@ const router = createBrowserRouter([
             {
                 path: "inquiry",
                 children: [
-                    { index: true, element: <AdminInquiryListPage />},
-                    { path: ":inquiryId", element: <AdminInquiryDetailPage />}
-                ]
-            }
+                    { index: true, element: <AdminInquiryListPage /> },
+                    { path: ":inquiryId", element: <AdminInquiryDetailPage /> },
+                ],
+            },
+            {
+                path: "notice",
+                children: [
+                    { index: true, element: <AdminNoticeListPage /> },
+                    { path: "create", element: <AdminNoticeCreatePage /> },
+                    {
+                        path: ":id",
+                        children: [
+                            { index: true, element: <AdminNoticeDetailPage /> },
+                            { path: "update", element: <AdminNoticeUpdatePage /> },
+                        ],
+                    },
+                ],
+            },
         ],
     },
 ]);

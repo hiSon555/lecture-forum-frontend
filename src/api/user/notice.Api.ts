@@ -9,7 +9,7 @@ const getNotice = async (page: number, size: number,): Promise<PaginationRespons
     return response.data.data
 }
 
-const getNoticeById = async (id: string): Promise<Notice> => {
+const getNoticeById = async (id: number): Promise<Notice> => {
     const response = await axiosInstance.get(`/notice/${id}`);
     return response.data.data
 }
