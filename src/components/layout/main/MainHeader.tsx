@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { IoMdChatbubbles } from "react-icons/io";
 import Button from "../../common/button/Button.tsx";
 import { IoMoon, IoSunny } from "react-icons/io5";
@@ -45,10 +45,10 @@ const Nav = styled.nav`
     flex: 1;
 `;
 
-const NavItem = styled(Link)`
+const NavItem = styled(Link)<{ $isActive: boolean}>`
     font-size: 16px;
     font-weight: 600;
-    color: ${props => props.theme.color.text.default};
+    color: ${props => props.$isActive ? props.theme.color.primary : props.theme.color.text.default};
     transition: all 0.2s;
 
     &:hover {
@@ -65,6 +65,7 @@ const NavGroup = styled.nav`
 function MainHeader() {
     const { theme, onChangeTheme } = useThemeStore();
     const { isLoggedIn, user, logout } = useAuthStore();
+    const location = useLocation();
 
     const [list, setList] = useState<Category[]>([]);
     // 지금까지 했었던 loading state는 필수적으로 처리해야되는 건 아님
@@ -92,11 +93,16 @@ function MainHeader() {
                 </Logo>
 
                 <Nav>
-                    {list.map(item => (
-                        <NavItem key={item.id} to={`category/${item.id}`}>
-                            {item.name}
-                        </NavItem>
-                    ))}
+                    {list.map(item => {
+                        const path = `/category/${item.id}`;
+                        const isActive = location.pathname === path;
+
+                        return (
+                            <NavItem key={item.id} to={path} $isActive={isActive}>
+                                {item.name}
+                            </NavItem>
+                        );
+                    })}
                 </Nav>
 
                 <NavGroup>
