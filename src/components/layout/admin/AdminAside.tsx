@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { FiBell, FiGrid, FiHome, FiMessageSquare, FiUser } from "react-icons/fi";
 
 const AdminSidebar = styled.aside`
@@ -28,14 +28,15 @@ const SidebarMenu = styled.nav`
     gap: 8px;
 `;
 
-const MenuItem = styled(Link)`
+const MenuItem = styled(Link)<{ $isActive: boolean}>`
     display: flex;
     align-items: center;
     gap: 12px;
     padding: 12px 24px;
     font-size: 15px;
     font-weight: 500;
-    color: ${props => props.theme.color.text.default};
+    color: ${props => props.$isActive ? props.theme.color.primary : props.theme.color.text.default};
+    background-color: ${props => props.$isActive ? `${props.theme.color.primary}15` : "transparent"};
     transition: all 0.2s;
 
     &:hover {
@@ -53,17 +54,21 @@ function AdminAside() {
         { path: "/", label: "서비스로 돌아가기", icon: <FiHome size={18} /> },
     ];
 
-
+    const location = useLocation();
 
     return (
         <AdminSidebar>
             <SidebarHeader to={"/admin"}>관리자 센터</SidebarHeader>
             <SidebarMenu>
                 {adminNavList.map((item, i) => {
-                    return <MenuItem to={item.path} key={i}>
-                        {item.icon}
-                        {item.label}
-                    </MenuItem>
+                    const isActive = item.path !== "/" && location.pathname.startsWith(item.path);
+
+                    return (
+                        <MenuItem to={item.path} key={i} $isActive={isActive}>
+                            {item.icon}
+                            {item.label}
+                        </MenuItem>
+                    );
                 })}
             </SidebarMenu>
         </AdminSidebar>
