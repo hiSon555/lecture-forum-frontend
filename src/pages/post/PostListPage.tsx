@@ -31,7 +31,7 @@ function PostListPage() {
     useEffect(() => {
         const loadList = async () => {
             try {
-                const result = await postApi.fetchPostList(Number(categoryId), page, SIZE);
+                const result = await postApi.fetchPostList(page, SIZE, Number(categoryId));
                 setList(result.list);
                 setTotal(result.total);
             } catch (err) {
