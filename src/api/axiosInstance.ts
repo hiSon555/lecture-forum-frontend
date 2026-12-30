@@ -49,7 +49,7 @@ api.interceptors.request.use(config => {
 api.interceptors.response.use(
     response => {
         // 응답이 정상적일 때 무엇을 해야 되는가
-        return response.data;
+        return response;
     },
     error => {
         // 200번대가 아니라, 다른 번호(4xx, 5xx일 때 무엇을 해야하는가)

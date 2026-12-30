@@ -80,6 +80,6 @@ export const ReplyContent = styled.div`
 `;
 
 export const ReplyCount = styled.span`
-    color: ${props => props.theme.color.text.disabled};
+    color: ${props => props.theme.color.error};
     font-size: 12px;
 `;

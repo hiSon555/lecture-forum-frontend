@@ -62,9 +62,15 @@ export const AdminTh = styled.th<{ $width?: string }>`
     border-bottom: 2px solid ${props => props.theme.color.divider};
 `;
 
-export const AdminTd = styled.td`
+export const AdminTd = styled.td<{ $text?: "text" | "disabled" | "success"}>`
     padding: 16px;
     font-size: 14px;
+    color: ${props =>
+            props.$text === "success"
+                    ? props.theme.color.success
+                    : props.$text === "disabled"
+                            ? props.theme.color.text.disabled
+                            : props.theme.color.text.default};
     border-bottom: 1px solid ${props => props.theme.color.divider};
     vertical-align: middle;
 `;

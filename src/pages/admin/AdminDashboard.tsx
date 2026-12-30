@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { RoleType, type User } from "../../types/user.type.ts";
 import type { Post } from "../../types/post.type.ts";
 import type { InquiryType } from "../../types/inquiry.type.ts";
-import adminUserApi from "../../api/admin/adminUserApi.ts";
-import postApi from "../../api/user/postApi.ts";
-import inquiryApi from "../../api/user/inquiryApi.ts";
+// import adminUserApi from "../../api/admin/adminUserApi.ts";
+// import postApi from "../../api/user/postApi.ts";
+// import inquiryApi from "../../api/user/inquiryApi.ts";
 import {
     AdminContainer,
     AdminLoadingText,
@@ -18,8 +18,11 @@ import Card from "../../components/common/card/Card.tsx";
 import Button from "../../components/common/button/Button.tsx";
 import { Link } from "react-router";
 import Badge from "../../components/common/badge/Badge.tsx";
+import adminDashboardApi from "../../api/admin/adminDashboardApi.ts";
+import { PostTitleLink, VoteCount } from "../../styles/PostStyle.tsx";
+import { ReplyCount } from "../../styles/ReplyStyle.tsx";
 
-const RECENT_SIZE = 5;
+// const RECENT_SIZE = 5;
 
 function AdminDashboard() {
     // 최근 가입 사용자 목록     => adminUserApi.getUserList(page, size)
@@ -44,29 +47,34 @@ function AdminDashboard() {
                 // js는 태생적으로 js 엔진에 일꾼(토큰)이 하나뿐
                 // 그래서 다른 언어(C++, Go, Java 등)처럼 완벽한 멀티태스킹 - 병령처리 - 은 불가능함
                 // 하지만 흉내는 내줄 수 있음 -> 기다리는 동안 다른 일을 처리하는 수준까지는
-                const [userResult, postResult, inquiryResult] = await Promise.allSettled([
-                    adminUserApi.fetchUserList(1, RECENT_SIZE),
-                    postApi.fetchPostList(1, RECENT_SIZE),
-                    inquiryApi.getInquiryList(1, RECENT_SIZE),
-                ]);
+                // const [userResult, postResult, inquiryResult] = await Promise.allSettled([
+                //     adminUserApi.fetchUserList(1, RECENT_SIZE),
+                //     postApi.fetchPostList(1, RECENT_SIZE),
+                //     inquiryApi.getInquiryList(1, RECENT_SIZE),
+                // ]);
+                //
+                // if (userResult.status === "fulfilled") {
+                //     setRecentUser(userResult.value.list);
+                // } else {
+                //     console.log("최근 가입 사용자 조회 실패:", userResult.reason);
+                // }
+                //
+                // if (postResult.status === "fulfilled") {
+                //     setRecentPost(postResult.value.list);
+                // } else {
+                //     console.log("최근 등록 게시글 조회 실패:", postResult.reason);
+                // }
+                //
+                // if (inquiryResult.status === "fulfilled") {
+                //     setRecentInquiry(inquiryResult.value.list);
+                // } else {
+                //     console.log("최근 1:1 문의 조회 실패:", inquiryResult.reason);
+                // }
 
-                if (userResult.status === "fulfilled") {
-                    setRecentUser(userResult.value.list);
-                } else {
-                    console.log("최근 가입 사용자 조회 실패:", userResult.reason);
-                }
-
-                if (postResult.status === "fulfilled") {
-                    setRecentPost(postResult.value.list);
-                } else {
-                    console.log("최근 가입 사용자 조회 실패:", postResult.reason);
-                }
-
-                if (inquiryResult.status === "fulfilled") {
-                    setRecentInquiry(inquiryResult.value.list);
-                } else {
-                    console.log("최근 가입 사용자 조회 실패:", inquiryResult.reason);
-                }
+                const result = await adminDashboardApi.getDashboard();
+                setRecentUser(result.userList)
+                setRecentPost(result.postList)
+                setRecentInquiry(result.inquiryList)
             } catch (err) {
                 console.log(err);
                 alert("최근 정보를 불러오는데 실패했습니다.");
@@ -143,6 +151,108 @@ function AdminDashboard() {
                                             <AdminTd>
                                                 {new Date(user.createdAt).toLocaleString()}
                                             </AdminTd>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </AdminTable>
+                    </Card>
+                    <Card>
+                        <AdminPageHeader>
+                            <h2 style={{ margin: 0, fontSize: "20px" }}>최근 1:1 문의</h2>
+                            <Button color={"primary"} variant={"text"} as={Link} to={"/admin/inquiry"}>
+                                전체 보기
+                            </Button>
+                        </AdminPageHeader>
+
+                        <AdminTable>
+                            <thead>
+                                <AdminTh $width={"10%"}>ID</AdminTh>
+                                <AdminTh>제목</AdminTh>
+                                <AdminTh $width={"15%"}>작성자</AdminTh>
+                                <AdminTh $width={"15%"}>작성일</AdminTh>
+                                <AdminTh $width={"10%"}>답변</AdminTh>
+                            </thead>
+                            <tbody>
+                                {recentInquiry.length === 0 ? (
+                                    <tr>
+                                        <AdminTd
+                                            colSpan={5}
+                                            style={{ textAlign: "center", padding: "40px" }}>
+                                            최근 등록된 1:1 문의가 없습니다.
+                                        </AdminTd>
+                                    </tr>
+                                ) : (
+                                    recentInquiry.map(inquiry => (
+                                        <tr key={inquiry.id}>
+                                            <AdminTd>{inquiry.id}</AdminTd>
+                                            <AdminTd>
+                                                <PostTitleLink to={`/mypage/inquiry/${inquiry.id}`}>
+                                                    {inquiry.title}
+                                                </PostTitleLink>
+                                            </AdminTd>
+                                            <AdminTd>
+                                                {inquiry.user && inquiry.user.nickName}
+                                            </AdminTd>
+                                            <AdminTd>
+                                                {new Date(inquiry.createdAt).toLocaleString()}
+                                            </AdminTd>
+                                            <AdminTd
+                                                $text={inquiry.answer ? "success" : "disabled"}>
+                                                {inquiry.answer ? "답변완료" : "미답변"}
+                                            </AdminTd>
+                                        </tr>
+                                    ))
+                                )}
+                            </tbody>
+                        </AdminTable>
+                    </Card>
+                    <Card>
+                        <AdminPageHeader>
+                            <h2 style={{ margin: 0, fontSize: "20px" }}>최근 등록 게시글</h2>
+                        </AdminPageHeader>
+
+                        <AdminTable>
+                            <thead>
+                                <AdminTh $width={"10%"}>ID</AdminTh>
+                                <AdminTh>제목</AdminTh>
+                                <AdminTh $width={"15%"}>작성자</AdminTh>
+                                <AdminTh $width={"15%"}>작성일</AdminTh>
+                                <AdminTh $width={"10%"}>조회수</AdminTh>
+                            </thead>
+                            <tbody>
+                                {recentPost.length === 0 ? (
+                                    <tr>
+                                        <AdminTd
+                                            colSpan={5}
+                                            style={{ textAlign: "center", padding: "40px" }}>
+                                            최근 등록된 게시글이 없습니다.
+                                        </AdminTd>
+                                    </tr>
+                                ) : (
+                                    recentPost.map(post => (
+                                        <tr key={post.id}>
+                                            <AdminTd>{post.id}</AdminTd>
+                                            <AdminTd>
+                                                <PostTitleLink to={`/post/${post.id}`}>
+                                                    {post.title} &nbsp;&nbsp;
+                                                    {post._count && (
+                                                        <>
+                                                            <ReplyCount>
+                                                                {post._count.replies} 댓글 ·
+                                                            </ReplyCount>
+                                                            <VoteCount>
+                                                                {post._count.votes} 투표
+                                                            </VoteCount>
+                                                        </>
+                                                    )}
+                                                </PostTitleLink>
+                                            </AdminTd>
+                                            <AdminTd>{post.user && post.user.nickName}</AdminTd>
+                                            <AdminTd>
+                                                {new Date(post.createdAt).toLocaleString()}
+                                            </AdminTd>
+                                            <AdminTd>{post.views}</AdminTd>
                                         </tr>
                                     ))
                                 )}
