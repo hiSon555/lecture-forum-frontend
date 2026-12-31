@@ -3,7 +3,7 @@ import type { InquiryType } from "../../types/inquiry.type.ts";
 import type { User } from "../../types/user.type.ts";
 import axiosInstance from "../axiosInstance.ts";
 
-const getDashboard = async (): Promise<{
+const getDashboardAdmin = async (): Promise<{
     userList: User[];
     postList: Post[];
     inquiryList: InquiryType[];
@@ -12,6 +12,7 @@ const getDashboard = async (): Promise<{
     return response.data.data;
 };
 
+
 export default {
-    getDashboard,
+    getDashboardAdmin,
 };

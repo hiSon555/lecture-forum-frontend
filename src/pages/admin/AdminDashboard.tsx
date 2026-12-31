@@ -39,7 +39,7 @@ function AdminDashboard() {
     const [recentPost, setRecentPost] = useState<Post[]>([]);
     const [recentInquiry, setRecentInquiry] = useState<InquiryType[]>([]);
 
-    const [isloading, setIsLoading] = useState<boolean>(true);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
         const loadDashboardData = async () => {
@@ -71,7 +71,7 @@ function AdminDashboard() {
                 //     console.log("최근 1:1 문의 조회 실패:", inquiryResult.reason);
                 // }
 
-                const result = await adminDashboardApi.getDashboard();
+                const result = await adminDashboardApi.getDashboardAdmin();
                 setRecentUser(result.userList)
                 setRecentPost(result.postList)
                 setRecentInquiry(result.inquiryList)
@@ -92,7 +92,7 @@ function AdminDashboard() {
                 <AdminTitle>관리자 대시보드</AdminTitle>
             </AdminPageHeader>
 
-            {isloading ? (
+            {isLoading ? (
                 <Card>
                     <AdminLoadingText>불러오는 중...</AdminLoadingText>
                 </Card>
@@ -110,10 +110,10 @@ function AdminDashboard() {
                             <thead>
                                 <AdminTh $width={"8%"}>ID</AdminTh>
                                 <AdminTh $width={"18%"}>아이디</AdminTh>
-                                <AdminTh $width={"20%"}>닉네임</AdminTh>
+                                <AdminTh $width={"30%"}>닉네임</AdminTh>
                                 <AdminTh $width={"12%"}>권한</AdminTh>
                                 <AdminTh $width={"12%"}>상태</AdminTh>
-                                <AdminTh $width={"30%"}>가입일</AdminTh>
+                                <AdminTh $width={"20%"}>가입일</AdminTh>
                             </thead>
                             <tbody>
                                 {recentUser.length === 0 ? (
@@ -149,7 +149,13 @@ function AdminDashboard() {
                                                 </Badge>
                                             </AdminTd>
                                             <AdminTd>
-                                                {new Date(user.createdAt).toLocaleString()}
+                                                {new Date(user.createdAt).toLocaleString("ko-KR", {
+                                                    year: "numeric",
+                                                    month: "2-digit",
+                                                    day: "2-digit",
+                                                    hour: "2-digit",
+                                                    minute: "2-digit",
+                                                })}
                                             </AdminTd>
                                         </tr>
                                     ))
@@ -160,7 +166,11 @@ function AdminDashboard() {
                     <Card>
                         <AdminPageHeader>
                             <h2 style={{ margin: 0, fontSize: "20px" }}>최근 1:1 문의</h2>
-                            <Button color={"primary"} variant={"text"} as={Link} to={"/admin/inquiry"}>
+                            <Button
+                                color={"primary"}
+                                variant={"text"}
+                                as={Link}
+                                to={"/admin/inquiry"}>
                                 전체 보기
                             </Button>
                         </AdminPageHeader>
@@ -237,20 +247,27 @@ function AdminDashboard() {
                                                 <PostTitleLink to={`/post/${post.id}`}>
                                                     {post.title} &nbsp;&nbsp;
                                                     {post._count && (
-                                                        <>
+                                                        <span style={{ whiteSpace: "nowrap"}}>
                                                             <ReplyCount>
                                                                 {post._count.replies} 댓글 ·
                                                             </ReplyCount>
                                                             <VoteCount>
                                                                 {post._count.votes} 투표
                                                             </VoteCount>
-                                                        </>
+                                                        </span>
                                                     )}
                                                 </PostTitleLink>
                                             </AdminTd>
                                             <AdminTd>{post.user && post.user.nickName}</AdminTd>
                                             <AdminTd>
-                                                {new Date(post.createdAt).toLocaleString()}
+                                                {new Date(post.createdAt).toLocaleString("ko-KR", {
+                                                        year: "numeric",
+                                                        month: "2-digit",
+                                                        day: "2-digit",
+                                                        hour: "2-digit",
+                                                        minute: "2-digit",
+                                                    },
+                                                )}
                                             </AdminTd>
                                             <AdminTd>{post.views}</AdminTd>
                                         </tr>

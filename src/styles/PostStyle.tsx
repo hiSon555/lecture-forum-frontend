@@ -156,9 +156,18 @@ export const BoardTh = styled.th<{ $width?: string }>`
     text-align: center;
 `;
 
-export const BoardTd = styled.td<{ $align?: "left" | "center" | "right" }>`
+export const BoardTd = styled.td<{
+    $align?: "left" | "center" | "right";
+    $text?: "success" | "disabled";
+}>`
     padding: 16px;
     font-size: 15px;
+    color: ${props =>
+        props.$text === "success"
+            ? props.theme.color.success
+            : props.$text === "disabled"
+              ? props.theme.color.text.disabled
+              : props.theme.color.text.default};
     text-align: ${props => props.$align || "center"};
 
     &.title-cell {
@@ -252,30 +261,30 @@ export const ResultBar = styled.div<{ $width?: string; $color: string }>`
     font-size: 15px;
     transition: width 1s;
     overflow: hidden;
-    white-space: nowrap;    // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
+    white-space: nowrap; // 칸이 좁아져도 글자 줄바꿈이 일어나지 않도록 함
     width: ${props => props.$width};
     background-color: ${props => props.$color};
-    
+
     .label {
         display: flex;
         align-items: center;
         gap: 8px;
     }
-    
+
     .percent {
         font-size: 18px;
     }
-`
+`;
 
 export const ResultText = styled.p`
     margin-top: 8px;
     text-align: center;
     font-size: 14px;
-    color: ${props => props.theme.color.secondary}
-`
+    color: ${props => props.theme.color.secondary};
+`;
 
 export const RevoteButton = styled.button`
-display: flex;
+    display: flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
@@ -288,10 +297,25 @@ display: flex;
     border-radius: 20px;
     cursor: pointer;
     transition: all 0.3s;
-    
+
     &:hover {
         background-color: ${props => props.theme.color.background.default};
         border-color: ${props => props.theme.color.secondary};
         color: ${props => props.theme.color.text.default};
     }
-`
+`;
+
+export const DashboardGrid = styled.div`
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+
+    > * {
+        min-width: 0;
+    }
+
+    @media (max-width: 900px) {
+        grid-template-columns: 1fr;
+    }
+`;

@@ -96,7 +96,7 @@ function InquiryListPage() {
                                         minute: "numeric",
                                     })}
                                 </BoardTd>
-                                <BoardTd>{item.answer && "답변완료"}</BoardTd>
+                                <BoardTd $text={item.answer ? "success" : "disabled"}>{item.answer ? "답변완료" : "미답변"}</BoardTd>
                             </tr>
                         ))}
                     </tbody>
